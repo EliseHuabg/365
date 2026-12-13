@@ -1,1 +1,870 @@
-# 365
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="兩套各 365 道原創伴侶對話題（第一套＋深入版），繁體中文與日文對照，一天一題，聊不停。">
+<link rel="icon" href="data:,">
+<title>我們的365天題庫</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#fdf3f1; --surface:#ffffff; --surface2:#fbe9e6; --ink:#2b1a22; --muted:#7a5f6b;
+--line:#eed5d0; --accent:#c2254f; --accent-ink:#fff;
+--future:#0e7a6d; --future-bg:#e0f2ef;
+--play:#d81e5b; --play-bg:#fde3ec;
+--past:#b45f06; --past-bg:#fdeed3;
+--philosophy:#6d3fc4; --philosophy-bg:#ece3fb;
+--shadow:0 18px 44px rgba(120,30,60,.14);
+--radius:20px;
+}
+@media (prefers-color-scheme:dark){
+:root{
+--bg:#171016; --surface:#241720; --surface2:#2e1d29; --ink:#f7eaf0; --muted:#c2a3b1;
+--line:#3d2836; --accent:#f0628c; --accent-ink:#2b0f1c;
+--future:#4fd1bd; --future-bg:#12332e;
+--play:#ff7aa8; --play-bg:#3d1626;
+--past:#f5b45c; --past-bg:#3a2810;
+--philosophy:#b79af5; --philosophy-bg:#2b1e47;
+--shadow:0 18px 44px rgba(0,0,0,.45);
+}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"Noto Sans TC","Noto Sans JP",system-ui,sans-serif;
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 72px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1080px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.05rem;letter-spacing:.02em;margin-right:auto;display:flex;align-items:center;gap:9px}
+.brand.heart{color:var(--accent);display:inline-flex}
+.seg{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:8px 14px;min-height:36px;border-radius:999px;font-weight:700;font-size:.9rem;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+/* today */
+
+.today{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:28px;
+box-shadow:var(--shadow);padding:clamp(22px,4.5vw,44px);position:relative;overflow:hidden}
+.today::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:var(--cat,var(--accent))}
+.today-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.day-badge{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1rem}
+.day-badge small{color:var(--muted);font-weight:700}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:.85rem;font-weight:700}
+.chip svg{width:16px;height:16px}
+.progress{flex:1;min-width:90px;height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--cat,var(--accent));border-radius:99px;transition:width.4s ease}
+.q-zh{font-family:"Noto Serif TC",serif;font-weight:700;font-size:clamp(1.55rem,4.6vw,2.35rem);line-height:1.55;margin:0}
+.q-ja{font-family:"Noto Serif JP",serif;font-weight:500;font-size:clamp(1.1rem,3.2vw,1.5rem);line-height:1.8;margin:16px 0 0;color:var(--muted)}
+body[data-lang="zh"] .q-ja,body[data-lang="ja"] .q-zh{display:none}
+body[data-lang="ja"] .q-ja{color:var(--ink);font-size:clamp(1.45rem,4.4vw,2.2rem);margin-top:0}
+.today-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{color:var(--accent-ink);opacity:.92}
+.btn svg{width:18px;height:18px}
+.spacer{flex:1}
+
+/* answers */
+.answers{margin-top:26px;border-top:1px dashed var(--line);padding-top:22px}
+.answers-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.answers-head h2{font-family:"Noto Serif TC",serif;font-size:1.15rem;margin:0}
+.answers-head span{color:var(--muted);font-size:.85rem}
+.answer-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+@media(max-width:640px){.answer-grid{grid-template-columns:1fr}}
+.answer-box{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px}
+.answer-box input[type=text]{width:100%;border:0;background:transparent;font-weight:900;font-size:1rem;padding:4px 2px;border-bottom:2px solid var(--line);border-radius:0}
+.answer-box input[type=text]:focus{outline:none;border-bottom-color:var(--accent)}
+.answer-box textarea{width:100%;border:0;background:transparent;resize:vertical;min-height:110px;line-height:1.75;padding:10px 2px 2px}
+.answer-box textarea:focus{outline:none}
+.answer-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px 0 6px}
+@media(max-width:760px){.cats{grid-template-columns:repeat(2,1fr)}}
+.cat-card{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:16px;min-height:44px}
+.cat-card.ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.cat-card.ic svg{width:20px;height:20px}
+.cat-card b{display:block;line-height:1.45}
+.cat-card small{color:var(--muted);display:block;margin-top:3px;line-height:1.5}
+.cat-card[aria-pressed="true"]{outline:3px solid var(--c);outline-offset:-1px}
+
+/* browse */
+.browse{margin-top:40px}
+.browse h2{font-family:"Noto Serif TC",serif;font-size:1.5rem;margin:0 0 4px}
+.browse.sub{color:var(--muted);margin:0 0 18px;line-height:1.7}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.search{flex:1;min-width:200px;position:relative}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none}
+.search input{width:100%;padding:12px 16px 12px 42px;min-height:48px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.search input:focus{outline:none;border-color:var(--accent)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 16px;min-height:40px;font-weight:700;color:var(--muted)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:10px;min-height:44px;transition:border-color.15s ease,transform.15s ease}
+.card:hover{border-color:var(--c);transform:translateY(-2px)}
+.card.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card.day{font-weight:900;color:var(--muted);font-size:.85rem;letter-spacing:.05em}
+.card .zh{font-family:"Noto Serif TC",serif;font-weight:700;font-size:1.08rem;line-height:1.65}
+.card .ja{font-family:"Noto Serif JP",serif;color:var(--muted);line-height:1.75;font-size:.95rem}
+body[data-lang="zh"] .card .ja,body[data-lang="ja"] .card .zh{display:none}
+body[data-lang="ja"] .card .ja{color:var(--ink);font-size:1.05rem;font-weight:700}
+.empty{text-align:center;color:var(--muted);padding:56px 16px;border:1px dashed var(--line);border-radius:var(--radius);line-height:1.8}
+.more{display:flex;justify-content:center;margin-top:22px}
+footer{margin-top:56px;text-align:center;color:var(--muted);line-height:1.9;font-size:.92rem}
+footer.rule{width:56px;height:3px;border-radius:99px;background:var(--accent);margin:0 auto 18px}
+
+.save-status{color:var(--future);font-weight:700;font-size:.85rem}
+.save-status.error{color:var(--accent)}
+.overall{margin-top:16px;background:var(--surface2);border-radius:14px;padding:14px 16px}
+.overall .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
+.overall .row small{color:var(--muted);font-weight:500}
+.overall .bar{height:10px;border-radius:99px;background:var(--surface);overflow:hidden;margin-top:10px}
+.overall .bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s ease}
+.done-badge{font-size:.78rem;font-weight:900;color:var(--future);background:var(--future-bg);padding:4px 9px;border-radius:999px}
+.review{margin-top:44px}
+.review h2{font-family:"Noto Serif TC",serif;font-size:1.5rem;margin:0 0 4px}
+.review .sub{color:var(--muted);margin:0 0 18px;line-height:1.7}
+.review-list{display:grid;gap:14px}
+.review-item{text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-height:44px}
+.review-item:hover{border-color:var(--accent)}
+.review-item .q{font-family:"Noto Serif TC",serif;font-weight:700;font-size:1.05rem;line-height:1.65;margin:8px 0 12px}
+.review-item .ans{white-space:pre-wrap;line-height:1.75;color:var(--muted);margin:6px 0}
+.review-item .ans b{color:var(--ink)}
+.storage-note{color:var(--muted);font-size:.82rem;margin-top:12px;line-height:1.7}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);
+background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:18px;font-weight:700;opacity:0;pointer-events:none;transition:.25s ease;z-index:50;max-width:min(92vw,560px);text-align:center;line-height:1.6}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.i18n-ja{display:block;font-size:.82em;color:var(--muted);font-weight:500;margin-top:4px;line-height:1.7}
+h1 .i18n-ja,h2 .i18n-ja{font-family:"Noto Serif JP",serif}
+@media(max-width:560px){.seg button{padding:8px 10px;font-size:.84rem}.brand{font-size:.98rem}}
+</style>
+</head>
+<body data-lang="both">
+<header class="topbar">
+<div class="topbar-in">
+<div class="brand"><span class="heart" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.3 5c3.4 0 5.3 3.6 3.7 6.7C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1,0)"/></svg></span><span id="brandText">我們的 365 天</span></div>
+<div class="seg" id="langSeg" role="group" aria-label="語言切換 / 言語切替">
+<button type="button" id="langZhBtn" data-lang-btn="zh" aria-pressed="false">繁體中文</button>
+<button type="button" id="langJaBtn" data-lang-btn="ja" aria-pressed="false">日本語</button>
+<button type="button" id="langBothBtn" data-lang-btn="both" aria-pressed="true">雙語對照</button>
+</div>
+<div class="seg" id="setSeg" role="group" aria-label="題庫切換 / 質問集の切替">
+<button type="button" id="setBasicBtn" data-set-btn="basic" aria-pressed="true">第一套</button>
+<button type="button" id="setDeepBtn" data-set-btn="deep" aria-pressed="false">深入版</button>
+</div>
+</div>
+</header>
+
+<main class="wrap">
+
+<section class="today" id="todayCard" aria-live="polite">
+<div class="today-meta">
+<span class="day-badge" id="dayBadge"></span>
+<span class="chip" id="catChip"></span>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+</div>
+<p class="q-zh" id="qZh"></p>
+<p class="q-ja" id="qJa" lang="ja"></p>
+<div class="today-actions">
+<button class="btn" id="prevBtn" type="button">← 前一天</button>
+<button class="btn" id="nextBtn" type="button">後一天 →</button>
+<button class="btn" id="todayBtn" type="button">回到今天</button>
+<span class="spacer"></span>
+<button class="btn" id="randomBtn" type="button">隨機一題</button>
+<button class="btn primary" id="copyBtn" type="button">複製這一題</button>
+</div>
+
+<div class="answers">
+<div class="answers-head">
+<h2 id="answersTitle">寫下你們的答案</h2>
+<span class="save-status" id="saveStatus"></span>
+</div>
+<div class="answer-grid">
+<div class="answer-box">
+<input type="text" id="nameA" value="我" maxlength="20" aria-label="名字">
+<textarea id="ansA" placeholder="寫下你的想法……" aria-label="答案"></textarea>
+</div>
+<div class="answer-box">
+<input type="text" id="nameB" value="你" maxlength="20" aria-label="名字">
+<textarea id="ansB" placeholder="輪到你了……" aria-label="答案"></textarea>
+</div>
+</div>
+      <div class="answer-actions">
+        <button class="btn" id="copyAnsBtn" type="button">複製題目＋答案</button>
+        <button class="btn" id="downloadBtn" type="button">下載這一題</button>
+        <button class="btn" id="exportAllBtn" type="button">下載全部已寫答案</button>
+        <button class="btn" id="clearAnsBtn" type="button">清空這一題</button>
+      </div>
+      <div class="overall">
+        <div class="row"><span id="overallText">已寫 0 / 365 天</span><small id="overallBoth"></small></div>
+        <div class="bar" aria-hidden="true"><i id="overallBar" style="width:0%"></i></div>
+      </div>
+      <p class="storage-note" id="storageNote">答案會同步到雲端，你們在各自的裝置上寫，都能看到彼此的答案。知道這個網址的人都能看、能寫，請只分享給彼此。</p>
+</div>
+</section>
+
+<nav class="cats" id="catCards" aria-label="四個類別"></nav>
+
+<section class="browse">
+<h2 id="browseTitle">全部題目</h2>
+<p class="sub" id="browseSub">四個類別交錯排列，越往後聊得越深。點任何一題，就會把它放到上面慢慢聊。</p>
+<div class="controls">
+<div class="search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input type="search" id="searchInput" placeholder="搜尋題目（中文或日文都可以）" aria-label="搜尋題目">
+</div>
+<div class="filters" id="filters" role="group" aria-label="依類別篩選"></div>
+</div>
+<p class="count" id="countLine"></p>
+<div class="grid" id="grid"></div>
+<div class="empty" id="emptyState" hidden>找不到符合的題目。<br>換個關鍵字，或清除類別篩選再試試。</div>
+<div class="more"><button class="btn" id="moreBtn" type="button" hidden>顯示更多題目</button></div>
+</section>
+
+  <section class="review">
+    <h2 id="reviewTitle">回顧已寫的答案</h2>
+    <p class="sub" id="reviewSub">你們寫過的每一天都在這裡。點任何一則，就能回到那一題繼續寫。</p>
+    <div class="review-list" id="reviewList"></div>
+    <div class="empty" id="reviewEmpty">還沒有寫下任何答案。<br>從今天這一題開始，寫下第一句吧。</div>
+  </section>
+
+  <footer>
+<div class="rule"></div>
+<p id="footerText">一天一題，不用急著答完。聊到哪裡，關係就走到哪裡。<br><span lang="ja">一日一問、急がなくていい。話した分だけ、二人は近づく。</span></p>
+</footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var QUESTIONS = [{"day": 1, "cat": "future", "zh": "如果明天突然多出一天假，你最想跟對方去哪裡、做什麼？", "ja": "明日いきなり休みが一日増えたら、相手とどこへ行って何をしたい？"}, {"day": 2, "cat": "play", "zh": "你最喜歡對方穿哪一套衣服？為什麼？", "ja": "相手が着る服で一番好きなのはどれ？どうして？"}, {"day": 3, "cat": "past", "zh": "你小時候最喜歡的一道菜是什麼？誰煮的？", "ja": "子どもの頃一番好きだった料理は何？誰が作ってくれた？"}, {"day": 4, "cat": "philosophy", "zh": "你覺得什麼樣的日子，算是一天沒有白過？", "ja": "どんな一日なら「無駄じゃなかった」と思える？"}, {"day": 5, "cat": "future", "zh": "今年結束前，有哪一件小事是你想跟對方一起完成的？", "ja": "今年が終わるまでに、相手と一緒にやり遂げたい小さなことは何？"}, {"day": 6, "cat": "play", "zh": "如果今晚只能選一部電影配宵夜，你選什麼？", "ja": "今夜、夜食と一緒に観る映画を一本選ぶなら何？"}, {"day": 7, "cat": "past", "zh": "你第一次自己搭車去遠一點的地方，是去哪裡？", "ja": "初めて一人で乗り物に乗って少し遠くまで行ったのは、どこへ？"}, {"day": 8, "cat": "philosophy", "zh": "你覺得人最需要被理解的是哪一部分？", "ja": "人が一番理解されたいのは、どんな部分だと思う？"}, {"day": 9, "cat": "future", "zh": "你理想中的週末早晨長什麼樣子？", "ja": "理想の週末の朝って、どんな感じ？"}, {"day": 10, "cat": "play", "zh": "你覺得對方哪個小動作最可愛？", "ja": "相手のどんな仕草が一番可愛いと思う？"}, {"day": 11, "cat": "past", "zh": "你學生時代最糗的一件事是什麼？", "ja": "学生時代の一番恥ずかしかった出来事は何？"}, {"day": 12, "cat": "philosophy", "zh": "如果快樂可以買，你覺得它值多少錢？", "ja": "幸せが買えるとしたら、いくら払う価値があると思う？"}, {"day": 13, "cat": "future", "zh": "如果我們能搬去任何一個城市住一年，你會選哪裡？為什麼？", "ja": "二人でどの街にでも一年住めるとしたら、どこを選ぶ？どうして？"}, {"day": 14, "cat": "play", "zh": "我們去唱歌的話，你第一首想唱什麼？", "ja": "カラオケに行ったら、最初に何を歌いたい？"}, {"day": 15, "cat": "past", "zh": "你小時候的夢想職業是什麼？後來為什麼變了？", "ja": "子どもの頃の夢の仕事は何だった？どうして変わった？"}, {"day": 16, "cat": "philosophy", "zh": "你覺得孤單和獨處的差別是什麼？", "ja": "「寂しい」と「一人の時間」の違いって何だと思う？"}, {"day": 17, "cat": "future", "zh": "你希望五年後的我們，過著什麼樣的生活？", "ja": "5年後、私たちはどんな暮らしをしていたい？"}, {"day": 18, "cat": "play", "zh": "你最想跟對方一起去的遊樂園設施是哪個？", "ja": "相手と一緒に乗りたい遊園地のアトラクションはどれ？"}, {"day": 19, "cat": "past", "zh": "你記得我們第一次見面時，對方給你的印象是什麼？", "ja": "初めて会ったとき、相手の印象はどうだった？"}, {"day": 20, "cat": "philosophy", "zh": "你相信緣分嗎？我們相遇是緣分還是選擇？", "ja": "縁を信じる？私たちの出会いは縁？それとも選択？"}, {"day": 21, "cat": "future", "zh": "有沒有一個技能是你一直想學、卻還沒開始的？", "ja": "ずっと習いたいと思いながら、まだ始められていないことはある？"}, {"day": 22, "cat": "play", "zh": "如果可以點對方做一道菜，你想吃什麼？", "ja": "相手に一品リクエストできるなら、何が食べたい？"}, {"day": 23, "cat": "past", "zh": "你童年最快樂的一個畫面是什麼？", "ja": "子どもの頃の一番幸せな場面って、どんなの？"}, {"day": 24, "cat": "philosophy", "zh": "你覺得什麼是「成熟」？", "ja": "「成熟する」ってどういうことだと思う？"}, {"day": 25, "cat": "future", "zh": "如果中了一筆不大不小的獎金，你第一件想做的事是什麼？", "ja": "そこそこの額の宝くじが当たったら、まず何をしたい？"}, {"day": 26, "cat": "play", "zh": "你喜歡對方身上的什麼味道？", "ja": "相手のどんな香りが好き？"}, {"day": 27, "cat": "past", "zh": "你第一次打工賺錢，做了什麼？薪水怎麼花？", "ja": "初めてのアルバイトは何だった？稼いだお金はどう使った？"}, {"day": 28, "cat": "philosophy", "zh": "如果可以知道一個人內心的想法，你最想知道誰的？", "ja": "誰かの心の中を知れるとしたら、誰の心を知りたい？"}, {"day": 29, "cat": "future", "zh": "你夢想中的家，客廳會是什麼樣子？", "ja": "夢の家だとしたら、リビングはどんな感じ？"}, {"day": 30, "cat": "play", "zh": "我們第一次牽手的時候，你心裡在想什麼？", "ja": "初めて手をつないだとき、心の中で何を考えてた？"}, {"day": 31, "cat": "past", "zh": "你曾經最崇拜的人是誰？為什麼？", "ja": "昔一番憧れていた人は誰？どうして？"}, {"day": 32, "cat": "philosophy", "zh": "你覺得愛一個人，比較像感覺還是決定？", "ja": "誰かを愛するのって、感情？それとも決意？"}, {"day": 33, "cat": "future", "zh": "有哪個地方是你想在老了之後跟對方一起回去看看的？", "ja": "年を取ってから、相手と一緒にもう一度訪れたい場所はある？"}, {"day": 34, "cat": "play", "zh": "你最想跟對方在哪裡看一次日出？", "ja": "相手と一緒に日の出を見たい場所はどこ？"}, {"day": 35, "cat": "past", "zh": "你小時候最怕什麼？現在還怕嗎？", "ja": "子どもの頃一番怖かったものは何？今も怖い？"}, {"day": 36, "cat": "philosophy", "zh": "你最怕別人怎麼看你？", "ja": "人からどう見られるのが一番怖い？"}, {"day": 37, "cat": "future", "zh": "工作上，你下一步最想挑戰的是什麼？", "ja": "仕事で、次に挑戦したいことは何？"}, {"day": 38, "cat": "play", "zh": "如果今晚我們不滑手機，你想一起做什麼？", "ja": "今夜スマホを置いて過ごすなら、一緒に何をしたい？"}, {"day": 39, "cat": "past", "zh": "你人生中第一次離家住宿，是什麼感覺？", "ja": "初めて家を離れて泊まったとき、どんな気持ちだった？"}, {"day": 40, "cat": "philosophy", "zh": "你覺得什麼時候說謊是可以被原諒的？", "ja": "どんなときなら、嘘は許されると思う？"}, {"day": 41, "cat": "future", "zh": "如果可以跟對方一起養任何一種動物，你會選什麼？", "ja": "どんな動物でも相手と一緒に飼えるとしたら、何を選ぶ？"}, {"day": 42, "cat": "play", "zh": "你覺得對方笑起來最好看的瞬間是什麼時候？", "ja": "相手の笑顔が一番いいなと思うのは、どんなとき？"}, {"day": 43, "cat": "past", "zh": "你以前最喜歡的一首歌是什麼？現在聽還有什麼感覺？", "ja": "昔一番好きだった曲は何？今聞くとどう感じる？"}, {"day": 44, "cat": "philosophy", "zh": "你相信人會改變嗎？什麼能讓人改變？", "ja": "人は変わると思う？何が人を変える？"}, {"day": 45, "cat": "future", "zh": "你希望我們每年固定做的一件事是什麼？", "ja": "毎年必ず一緒にやりたいことは何？"}, {"day": 46, "cat": "play", "zh": "你想跟對方一起學跳哪一種舞？", "ja": "相手と一緒に習ってみたいダンスはどんなの？"}, {"day": 47, "cat": "past", "zh": "你跟家人吵過最兇的一次，是為了什麼？", "ja": "家族と一番激しく喧嘩したのは、何が原因だった？"}, {"day": 48, "cat": "philosophy", "zh": "你覺得自由和安全，哪個比較重要？", "ja": "自由と安全、どっちが大事だと思う？"}, {"day": 49, "cat": "future", "zh": "有沒有一趟旅行，是你覺得「這輩子一定要去一次」的？", "ja": "「一生に一度は絶対行きたい」って思う旅はある？"}, {"day": 50, "cat": "play", "zh": "你最喜歡對方抱你的方式是哪一種？", "ja": "相手の抱き方で一番好きなのはどんなの？"}, {"day": 51, "cat": "past", "zh": "你學生時代最好的朋友是誰？現在還有聯絡嗎？", "ja": "学生時代の一番の友達は誰？今も連絡取ってる？"}, {"day": 52, "cat": "philosophy", "zh": "如果人生是一本書，你現在寫到哪一章？", "ja": "人生が本だとしたら、今は何章目？"}, {"day": 53, "cat": "future", "zh": "你想像中退休後的一天，會怎麼過？", "ja": "老後の一日って、どんなふうに過ごしたい？"}, {"day": 54, "cat": "play", "zh": "如果我們去野餐，你負責帶什麼？對方負責帶什麼？", "ja": "ピクニックに行くなら、あなたは何を持っていく？相手は何担当？"}, {"day": 55, "cat": "past", "zh": "你曾經做過最勇敢的一件事是什麼？", "ja": "今まで一番勇気を出してやったことは何？"}, {"day": 56, "cat": "philosophy", "zh": "你覺得什麼是真正的「陪伴」？", "ja": "本当の「寄り添う」ってどういうことだと思う？"}, {"day": 57, "cat": "future", "zh": "如果能開一家小店，你想賣什麼？", "ja": "小さなお店を開けるとしたら、何を売りたい？"}, {"day": 58, "cat": "play", "zh": "你想跟對方一起玩什麼遊戲，輸的人要做什麼？", "ja": "相手と一緒にやりたいゲームはある？負けた人は何をする？"}, {"day": 59, "cat": "past", "zh": "你小時候住的地方，現在變成什麼樣子了？", "ja": "子どもの頃住んでいた場所、今はどうなっている？"}, {"day": 60, "cat": "philosophy", "zh": "你最想被別人記住的是什麼？", "ja": "人に一番覚えていてほしいのは、自分のどんなところ？"}, {"day": 61, "cat": "future", "zh": "你希望對方陪你一起培養什麼習慣？", "ja": "相手と一緒に身につけたい習慣はある？"}, {"day": 62, "cat": "play", "zh": "你覺得我們最有默契的一次是什麼時候？", "ja": "私たちが一番息ぴったりだったのはいつだと思う？"}, {"day": 63, "cat": "past", "zh": "你第一次失戀（或心碎）是什麼時候？學到了什麼？", "ja": "初めて失恋（心が折れた）のはいつ？そこから何を学んだ？"}, {"day": 64, "cat": "philosophy", "zh": "你覺得痛苦有意義嗎？它教會你什麼？", "ja": "苦しみに意味はあると思う？何を教えてくれた？"}, {"day": 65, "cat": "future", "zh": "未來一年，你最想改善自己的哪一點？", "ja": "これからの一年で、自分の一番直したいところはどこ？"}, {"day": 66, "cat": "play", "zh": "你最喜歡對方叫你什麼稱呼？", "ja": "相手に何て呼ばれるのが一番好き？"}, {"day": 67, "cat": "past", "zh": "你曾經最想放棄的時候，是什麼讓你撐下來？", "ja": "一番諦めたくなったとき、何が支えになった？"}, {"day": 68, "cat": "philosophy", "zh": "如果可以刪除一段記憶，你會刪哪段？", "ja": "記憶を一つ消せるなら、どれを消す？"}, {"day": 69, "cat": "future", "zh": "如果我們有一個月的假期，你會怎麼安排？", "ja": "二人で一か月休みがあったら、どう過ごす？"}, {"day": 70, "cat": "play", "zh": "如果可以一起泡溫泉，你想去哪裡？", "ja": "一緒に温泉に行けるなら、どこがいい？"}, {"day": 71, "cat": "past", "zh": "你小時候有什麼奇怪的習慣或小毛病？", "ja": "子どもの頃の変な癖や習慣ってあった？"}, {"day": 72, "cat": "philosophy", "zh": "你覺得什麼是「家」的感覺？", "ja": "「家にいる感じ」って、どういう感覚だと思う？"}, {"day": 73, "cat": "future", "zh": "你覺得我們兩個老了之後，誰會比較囉嗦？", "ja": "年を取ったら、どっちが口うるさくなると思う？"}, {"day": 74, "cat": "play", "zh": "你想看對方穿什麼風格的衣服，是平常沒穿過的？", "ja": "普段着ないような服で、相手に着てほしいスタイルはある？"}, {"day": 75, "cat": "past", "zh": "你第一次出國（或去遠方旅行）的回憶是什麼？", "ja": "初めて海外や遠くへ旅行したときの思い出は何？"}, {"day": 76, "cat": "philosophy", "zh": "你相信努力一定有回報嗎？", "ja": "努力は必ず報われると思う？"}, {"day": 77, "cat": "future", "zh": "有沒有一個夢想，是你從來沒跟任何人說過的？", "ja": "誰にも言ったことのない夢はある？"}, {"day": 78, "cat": "play", "zh": "我們一起做過最瘋狂好玩的事是什麼？", "ja": "一緒にやった一番無茶で楽しかったことは何？"}, {"day": 79, "cat": "past", "zh": "你曾經收到過最難忘的禮物是什麼？", "ja": "今まででもらった一番忘れられないプレゼントは何？"}, {"day": 80, "cat": "philosophy", "zh": "你覺得人為什麼會害怕改變？", "ja": "人はどうして変化を怖がるんだと思う？"}, {"day": 81, "cat": "future", "zh": "你最想把自己身上的哪個優點，傳給下一代？", "ja": "自分の長所の中で、次の世代に受け継いでほしいのはどれ？"}, {"day": 82, "cat": "play", "zh": "你最喜歡親對方哪裡？（臉頰、額頭，還是……）", "ja": "相手のどこにキスするのが一番好き？（頬？おでこ？それとも…）"}, {"day": 83, "cat": "past", "zh": "你跟對方在一起之後，改變最大的是什麼？", "ja": "相手と付き合ってから、一番変わったことは何？"}, {"day": 84, "cat": "philosophy", "zh": "如果明天是世界末日，你今天想做什麼？", "ja": "明日が世界の終わりなら、今日何をしたい？"}, {"day": 85, "cat": "future", "zh": "存錢方面，你覺得我們應該先為哪個目標努力？", "ja": "お金を貯めるなら、まず何のために頑張るべきだと思う？"}, {"day": 86, "cat": "play", "zh": "如果今晚是約會夜，你想怎麼安排？", "ja": "今夜がデートの夜なら、どう計画する？"}, {"day": 87, "cat": "past", "zh": "你小時候跟兄弟姊妹（或表親）最常玩什麼？", "ja": "子どもの頃、兄弟やいとこと一番よくした遊びは何？"}, {"day": 88, "cat": "philosophy", "zh": "你覺得什麼樣的道歉，才算真心？", "ja": "どんな謝り方が、本気だと思う？"}, {"day": 89, "cat": "future", "zh": "如果可以住在海邊或山上，你選哪個？", "ja": "海の近くか山の中か、住むならどっち？"}, {"day": 90, "cat": "play", "zh": "你想跟對方一起去哪家店，買什麼東西？", "ja": "相手と一緒に行きたいお店と、そこで買いたいものは？"}, {"day": 91, "cat": "past", "zh": "你曾經最驕傲的一次成就是什麼？", "ja": "今までで一番誇りに思う成果は何？"}, {"day": 92, "cat": "philosophy", "zh": "你最想原諒的人是誰？包括自己嗎？", "ja": "一番許したい人は誰？自分も含まれる？"}, {"day": 93, "cat": "future", "zh": "你希望十年後的生日，怎麼慶祝？", "ja": "10年後の誕生日、どう祝ってほしい？"}, {"day": 94, "cat": "play", "zh": "你覺得對方哪一點最性感？", "ja": "相手のどこが一番セクシーだと思う？"}, {"day": 95, "cat": "past", "zh": "你以前最討厭的科目是什麼？現在看法有變嗎？", "ja": "昔一番嫌いだった科目は何？今は見方が変わった？"}, {"day": 96, "cat": "philosophy", "zh": "你覺得幸福比較像狀態，還是瞬間？", "ja": "幸せって、状態？それとも一瞬のもの？"}, {"day": 97, "cat": "future", "zh": "有哪本書或哪部電影，你想跟對方一起看完、聊聊？", "ja": "相手と一緒に読んだり観たりして語り合いたい本や映画はある？"}, {"day": 98, "cat": "play", "zh": "你最想跟對方一起重看哪部電影？", "ja": "相手と一緒にもう一度観たい映画はどれ？"}, {"day": 99, "cat": "past", "zh": "你人生中遇過最善良的陌生人是誰？", "ja": "人生で出会った一番優しい見知らぬ人は誰？"}, {"day": 100, "cat": "philosophy", "zh": "如果可以跟任何人交換人生一天，你選誰？", "ja": "誰かと一日人生を交換できるなら、誰を選ぶ？"}, {"day": 101, "cat": "future", "zh": "你覺得我們最適合一起做的一件大事是什麼？", "ja": "私たちが一緒にやるのに一番向いている大きなことは何だと思う？"}, {"day": 102, "cat": "play", "zh": "如果我們去海邊，你想做什麼？", "ja": "海に行ったら、何をしたい？"}, {"day": 103, "cat": "past", "zh": "你小時候過年（或節日）最期待的是什麼？", "ja": "子どもの頃、お正月や行事で一番楽しみだったのは何？"}, {"day": 104, "cat": "philosophy", "zh": "你覺得什麼是「被愛」的感覺？", "ja": "「愛されている」と感じるのは、どんなとき？"}, {"day": 105, "cat": "future", "zh": "如果時間和錢都不是問題，你想把什麼學到最厲害？", "ja": "時間もお金も気にしなくていいなら、何を極めたい？"}, {"day": 106, "cat": "play", "zh": "你喜歡對方主動一點，還是你主動？什麼時候最有感覺？", "ja": "相手から積極的にいくのが好き？それとも自分から？どんなとき一番ドキッとする？"}, {"day": 107, "cat": "past", "zh": "你曾經迷路過嗎？那次怎麼找到路的？", "ja": "道に迷ったことはある？そのときどうやって道を見つけた？"}, {"day": 108, "cat": "philosophy", "zh": "你相信命運，還是相信選擇決定一切？", "ja": "運命を信じる？それとも選択がすべてだと思う？"}, {"day": 109, "cat": "future", "zh": "你希望我們住的地方，附近一定要有什麼？", "ja": "住む場所の近くに、絶対あってほしいものは何？"}, {"day": 110, "cat": "play", "zh": "你想跟對方一起挑戰什麼刺激的活動？", "ja": "相手と一緒に挑戦したいスリル満点のことはある？"}, {"day": 111, "cat": "past", "zh": "你第一次自己煮飯，煮了什麼？好吃嗎？", "ja": "初めて自分で料理したとき、何を作った？美味しかった？"}, {"day": 112, "cat": "philosophy", "zh": "你覺得人最難面對的是自己的哪一面？", "ja": "自分のどんな面と向き合うのが一番難しいと思う？"}, {"day": 113, "cat": "future", "zh": "未來你想在哪個季節、去哪裡看一次特別的風景？", "ja": "どの季節に、どこで特別な景色を見てみたい？"}, {"day": 114, "cat": "play", "zh": "你最懷念我們哪一次約會？", "ja": "私たちのデートで一番懐かしいのはどれ？"}, {"day": 115, "cat": "past", "zh": "你以前暗戀過誰嗎？那種心情你還記得嗎？", "ja": "昔片思いしたことはある？その気持ち、今も覚えてる？"}, {"day": 116, "cat": "philosophy", "zh": "如果時間可以暫停，你想停在哪個瞬間？", "ja": "時間を止められるなら、どの瞬間で止めたい？"}, {"day": 117, "cat": "future", "zh": "你對「成功」的定義，跟十年前有什麼不同？", "ja": "「成功」の定義、10年前と今でどう変わった？"}, {"day": 118, "cat": "play", "zh": "如果可以在家開派對，你想邀請誰、玩什麼？", "ja": "家でパーティーを開くなら、誰を呼んで何をしたい？"}, {"day": 119, "cat": "past", "zh": "你曾經做過最衝動的決定是什麼？後悔嗎？", "ja": "一番衝動的に決めたことは何？後悔してる？"}, {"day": 120, "cat": "philosophy", "zh": "你覺得什麼是「值得」的人生？", "ja": "「価値のある人生」ってどんな人生だと思う？"}, {"day": 121, "cat": "future", "zh": "如果我們一起寫一本書，你想寫什麼主題？", "ja": "一緒に本を書くとしたら、どんなテーマにしたい？"}, {"day": 122, "cat": "play", "zh": "你想聽對方唱什麼歌給你聽？", "ja": "相手に歌ってほしい曲はある？"}, {"day": 123, "cat": "past", "zh": "你小時候的房間長什麼樣子？牆上貼什麼？", "ja": "子どもの頃の部屋はどんな感じだった？壁に何か貼ってた？"}, {"day": 124, "cat": "philosophy", "zh": "你最怕失去的是什麼：人、健康，還是自由？", "ja": "一番失うのが怖いのは、人？健康？自由？"}, {"day": 125, "cat": "future", "zh": "你希望對方老了之後，還記得我們現在的哪件事？", "ja": "相手に、年を取っても今の私たちのどんなことを覚えていてほしい？"}, {"day": 126, "cat": "play", "zh": "你覺得什麼樣的氣氛最讓你放鬆又心動？", "ja": "どんな雰囲気だと、一番リラックスしてドキドキする？"}, {"day": 127, "cat": "past", "zh": "你人生中哭得最慘的一次是為什麼？", "ja": "人生で一番泣いたのは、どうして？"}, {"day": 128, "cat": "philosophy", "zh": "你覺得我們為什麼需要朋友？", "ja": "私たちに友達が必要なのはどうしてだと思う？"}, {"day": 129, "cat": "future", "zh": "有沒有一個職業，是你下輩子想試試看的？", "ja": "来世でやってみたい仕事はある？"}, {"day": 130, "cat": "play", "zh": "你最喜歡我們一起吃的哪一餐？", "ja": "一緒に食べた中で一番好きだった食事は？"}, {"day": 131, "cat": "past", "zh": "你曾經被誰的一句話深深影響？那句話是什麼？", "ja": "誰かの一言に深く影響されたことはある？どんな言葉だった？"}, {"day": 132, "cat": "philosophy", "zh": "如果可以問宇宙一個問題，你想問什麼？", "ja": "宇宙に一つ質問できるなら、何を聞きたい？"}, {"day": 133, "cat": "future", "zh": "你覺得我們應該什麼時候開始規劃買房（或換房）？", "ja": "家を買う（買い替える）計画、いつ頃から始めるべきだと思う？"}, {"day": 134, "cat": "play", "zh": "如果我們交換一天的角色，你想體驗對方的什麼？", "ja": "一日だけ入れ替われるなら、相手の何を体験してみたい？"}, {"day": 135, "cat": "past", "zh": "你第一次覺得自己「長大了」是什麼時候？", "ja": "初めて「大人になったな」と感じたのはいつ？"}, {"day": 136, "cat": "philosophy", "zh": "你覺得什麼是真正的勇敢？", "ja": "本当の勇気って何だと思う？"}, {"day": 137, "cat": "future", "zh": "如果能跟任何一位名人共進晚餐，你選誰？想問他什麼？", "ja": "有名人と夕食を食べられるなら誰を選ぶ？何を聞きたい？"}, {"day": 138, "cat": "play", "zh": "你想跟對方一起去哪裡拍一組照片？", "ja": "相手と一緒に写真を撮りに行きたい場所はどこ？"}, {"day": 139, "cat": "past", "zh": "你小時候最喜歡的卡通或故事是什麼？", "ja": "子どもの頃一番好きだったアニメや物語は何？"}, {"day": 140, "cat": "philosophy", "zh": "你相信一見鍾情嗎？還是日久生情？", "ja": "一目惚れを信じる？それとも時間をかけて好きになる方？"}, {"day": 141, "cat": "future", "zh": "你希望我們的感情，三年後比現在多出什麼？", "ja": "3年後の私たちの関係に、今より増えていてほしいものは何？"}, {"day": 142, "cat": "play", "zh": "你最喜歡對方什麼時候的樣子：剛睡醒、認真工作，還是打扮好出門？", "ja": "相手のどんな姿が一番好き？寝起き？仕事中？おしゃれして出かける前？"}, {"day": 143, "cat": "past", "zh": "你曾經跟朋友吵架後和好嗎？怎麼和好的？", "ja": "友達と喧嘩して仲直りしたことはある？どうやって仲直りした？"}, {"day": 144, "cat": "philosophy", "zh": "你覺得人什麼時候最像自己？", "ja": "人が一番自分らしくいられるのは、どんなときだと思う？"}, {"day": 145, "cat": "future", "zh": "你想在哪個年紀，達成什麼里程碑？", "ja": "何歳までに、どんな節目を迎えたい？"}, {"day": 146, "cat": "play", "zh": "你想跟對方一起養成什麼好玩的睡前儀式？", "ja": "相手と一緒に作りたい楽しい寝る前の習慣はある？"}, {"day": 147, "cat": "past", "zh": "你以前的綽號是什麼？怎麼來的？", "ja": "昔のあだ名は何だった？どうしてそう呼ばれた？"}, {"day": 148, "cat": "philosophy", "zh": "如果你的情緒是一種天氣，今天是什麼天？", "ja": "あなたの気持ちが天気だとしたら、今日はどんな天気？"}, {"day": 149, "cat": "future", "zh": "如果我們能一起去學一樣東西，你想學什麼？", "ja": "一緒に何か習うとしたら、何がいい？"}, {"day": 150, "cat": "play", "zh": "如果今晚只能做一件浪漫的事，你選什麼？", "ja": "今夜ロマンチックなことを一つだけできるなら、何を選ぶ？"}, {"day": 151, "cat": "past", "zh": "你人生中做過最難的選擇是什麼？", "ja": "人生で一番難しかった選択は何？"}, {"day": 152, "cat": "philosophy", "zh": "你覺得什麼是「信任」？它怎麼建立、怎麼崩壞？", "ja": "「信頼」って何だと思う？どう築かれて、どう壊れる？"}, {"day": 153, "cat": "future", "zh": "你夢想中的婚禮或紀念日派對，長什麼樣子？", "ja": "夢の結婚式や記念日パーティーって、どんな感じ？"}, {"day": 154, "cat": "play", "zh": "你覺得對方哪句話最讓你心動？", "ja": "相手のどんな言葉に一番ドキッとした？"}, {"day": 155, "cat": "past", "zh": "你小時候最怕被爸媽發現什麼事？", "ja": "子どもの頃、親にバレるのが一番怖かったことは何？"}, {"day": 156, "cat": "philosophy", "zh": "你最想放下的一件事是什麼？", "ja": "一番手放したいことは何？"}, {"day": 157, "cat": "future", "zh": "未來你最怕錯過的是什麼？", "ja": "これから一番逃したくないものは何？"}, {"day": 158, "cat": "play", "zh": "你想跟對方一起去哪個夜市、吃什麼？", "ja": "相手と一緒に行きたい夜市と、そこで食べたいものは？"}, {"day": 159, "cat": "past", "zh": "你曾經在哪個地方，覺得特別自在、像回到家？", "ja": "どこにいたとき、家に帰ったみたいにほっとした？"}, {"day": 160, "cat": "philosophy", "zh": "你覺得死亡會讓人生更有意義，還是更無意義？", "ja": "死があることで、人生は意味を持つと思う？それとも無意味になる？"}, {"day": 161, "cat": "future", "zh": "如果可以預知未來的一件事，你想知道什麼？", "ja": "未来のことを一つだけ知れるとしたら、何を知りたい？"}, {"day": 162, "cat": "play", "zh": "你最喜歡被對方怎麼安慰？", "ja": "落ち込んだとき、相手にどう慰められるのが一番好き？"}, {"day": 163, "cat": "past", "zh": "你第一次賺到錢時，心裡想什麼？", "ja": "初めてお金を稼いだとき、心の中で何を考えてた？"}, {"day": 164, "cat": "philosophy", "zh": "如果可以給全世界的人一句話，你想說什麼？", "ja": "世界中の人に一言言えるなら、何を言う？"}, {"day": 165, "cat": "future", "zh": "你希望我們老了之後，住在家人附近還是遠一點？", "ja": "年を取ったら、家族の近くに住みたい？それとも少し離れたい？"}, {"day": 166, "cat": "play", "zh": "如果我們一起去露營，晚上你想聊什麼？", "ja": "一緒にキャンプに行ったら、夜は何を話したい？"}, {"day": 167, "cat": "past", "zh": "你跟對方相處時，哪個瞬間讓你覺得「就是這個人了」？", "ja": "相手と一緒にいて「この人だ」と思った瞬間はある？"}, {"day": 168, "cat": "philosophy", "zh": "你覺得「成功」之外，人還需要什麼？", "ja": "「成功」のほかに、人が必要とするものは何だと思う？"}, {"day": 169, "cat": "future", "zh": "有沒有一個目標，你覺得靠自己很難、但跟對方一起就有可能？", "ja": "一人じゃ難しくても、相手と一緒ならできそうな目標はある？"}, {"day": 170, "cat": "play", "zh": "你想嘗試什麼新的親密方式，是我們還沒試過的？", "ja": "まだ試したことのない新しいスキンシップで、やってみたいことはある？"}, {"day": 171, "cat": "past", "zh": "你小時候有什麼收集的嗜好？現在還留著嗎？", "ja": "子どもの頃集めていたものはある？今も残ってる？"}, {"day": 172, "cat": "philosophy", "zh": "你相信每個人都有自己的使命嗎？", "ja": "人にはそれぞれ使命があると思う？"}, {"day": 173, "cat": "future", "zh": "你想像中「有錢」的生活，跟現在最大的差別是什麼？", "ja": "「お金に余裕がある暮らし」って、今と一番違うのはどこだと思う？"}, {"day": 174, "cat": "play", "zh": "你覺得我們兩個誰比較會撒嬌？示範一下？", "ja": "どっちが甘え上手だと思う？ちょっとやってみて？"}, {"day": 175, "cat": "past", "zh": "你曾經最感謝的一位老師或長輩是誰？", "ja": "一番感謝している先生や目上の人は誰？"}, {"day": 176, "cat": "philosophy", "zh": "你覺得什麼時候，沉默比說話更有力量？", "ja": "どんなとき、沈黙は言葉より力を持つと思う？"}, {"day": 177, "cat": "future", "zh": "如果我們開一個共同帳戶存夢想基金，第一筆想用在哪？", "ja": "夢のための共同貯金を始めたら、最初は何に使いたい？"}, {"day": 178, "cat": "play", "zh": "你最想跟對方一起完成哪件小小冒險？", "ja": "相手と一緒にやりたい小さな冒険は何？"}, {"day": 179, "cat": "past", "zh": "你以前最常去的秘密基地在哪裡？", "ja": "昔よく行っていた秘密基地はどこだった？"}, {"day": 180, "cat": "philosophy", "zh": "如果你的內心有一個房間，裡面放著什麼？", "ja": "心の中に部屋があるとしたら、何が置いてあると思う？"}, {"day": 181, "cat": "future", "zh": "你希望未來的工作和生活，比例怎麼分配？", "ja": "これからの仕事と生活、どんなバランスが理想？"}, {"day": 182, "cat": "play", "zh": "如果可以一起放一天假在家耍廢，你的行程是？", "ja": "家で一日だらだら過ごせるなら、どんな一日にする？"}, {"day": 183, "cat": "past", "zh": "你人生中最後悔沒做的一件事是什麼？", "ja": "やらなくて一番後悔していることは何？"}, {"day": 184, "cat": "philosophy", "zh": "你覺得愛情裡最重要的是什麼：激情、親密，還是承諾？", "ja": "愛で一番大事なのは、情熱？親密さ？約束？"}, {"day": 185, "cat": "future", "zh": "有哪個節日，你想跟對方創造屬於我們的慶祝方式？", "ja": "相手と二人だけの祝い方を作りたい行事はある？"}, {"day": 186, "cat": "play", "zh": "你喜歡對方摸你的頭、捏你的臉，還是牽你的手？", "ja": "相手に頭をなでられるの、頬をつねられるの、それとも手をつないでもらうの、どれが一番好き？"}, {"day": 187, "cat": "past", "zh": "你小時候生病時，誰照顧你？怎麼照顧？", "ja": "子どもの頃病気のとき、誰がどう看病してくれた？"}, {"day": 188, "cat": "philosophy", "zh": "你最想了解自己的哪一部分？", "ja": "自分のどんな部分を一番知りたい？"}, {"day": 189, "cat": "future", "zh": "你覺得我們應該多久旅行一次，才不會累積壓力？", "ja": "ストレスをためないために、二人でどのくらいの頻度で旅行するのがいいと思う？"}, {"day": 190, "cat": "play", "zh": "你想跟對方一起看哪場演唱會或比賽？", "ja": "相手と一緒に観に行きたいライブや試合はある？"}, {"day": 191, "cat": "past", "zh": "你曾經在什麼時候，覺得自己特別孤單？", "ja": "どんなときに、一番孤独を感じた？"}, {"day": 192, "cat": "philosophy", "zh": "你覺得人為什麼會嫉妒？嫉妒在告訴我們什麼？", "ja": "人はどうして嫉妬するんだと思う？嫉妬は何を教えてくれる？"}, {"day": 193, "cat": "future", "zh": "如果能回到過去改變一個決定，你會改哪個？", "ja": "過去に戻って一つの決断を変えられるなら、どれを変える？"}, {"day": 194, "cat": "play", "zh": "你覺得什麼時候的對方最讓你想抱緊一點？", "ja": "どんなときの相手を、一番ぎゅっと抱きしめたくなる？"}, {"day": 195, "cat": "past", "zh": "你第一次學會騎腳踏車（或游泳）是什麼感覺？", "ja": "初めて自転車に乗れるようになったとき（または泳げるようになったとき）、どんな気持ちだった？"}, {"day": 196, "cat": "philosophy", "zh": "如果可以回到任何年齡重新開始，你選幾歲？", "ja": "何歳からでもやり直せるなら、何歳を選ぶ？"}, {"day": 197, "cat": "future", "zh": "你希望未來的對方，在你低潮時怎麼陪你？", "ja": "落ち込んだとき、未来の相手にどう寄り添ってほしい？"}, {"day": 198, "cat": "play", "zh": "如果我們去旅行只能帶一個包，你會塞什麼？", "ja": "二人で旅行して、バッグが一つだけなら、何を入れる？"}, {"day": 199, "cat": "past", "zh": "你以前最喜歡的零食是什麼？現在還買得到嗎？", "ja": "昔一番好きだったお菓子は何？今も買える？"}, {"day": 200, "cat": "philosophy", "zh": "你覺得什麼是「平凡的幸福」？", "ja": "「平凡な幸せ」ってどんなものだと思う？"}, {"day": 201, "cat": "future", "zh": "你想在幾歲之前，去完成哪件瘋狂的事？", "ja": "何歳までに、どんな無茶なことをやってみたい？"}, {"day": 202, "cat": "play", "zh": "你最想聽對方在耳邊說什麼？", "ja": "相手に耳元で何て囁いてほしい？"}, {"day": 203, "cat": "past", "zh": "你跟家人之間，有什麼只有你們懂的笑話或默契？", "ja": "家族の間でしか通じないジョークや、言葉にしなくても分かることはある？"}, {"day": 204, "cat": "philosophy", "zh": "你相信善有善報嗎？", "ja": "いい行いは報われると思う？"}, {"day": 205, "cat": "future", "zh": "如果我們養了寵物，你希望牠叫什麼名字？", "ja": "ペットを飼ったら、どんな名前をつけたい？"}, {"day": 206, "cat": "play", "zh": "你想跟對方一起學做哪道甜點？", "ja": "相手と一緒に作ってみたいスイーツはある？"}, {"day": 207, "cat": "past", "zh": "你曾經做過最丟臉、但現在想起來很好笑的事是什麼？", "ja": "一番恥ずかしかったけど、今思い出すと笑えることは？"}, {"day": 208, "cat": "philosophy", "zh": "你覺得我們活著，是為了什麼？", "ja": "私たちは何のために生きているんだと思う？"}, {"day": 209, "cat": "future", "zh": "你覺得「家」最重要的是什麼：地點、空間，還是人？", "ja": "「家」で一番大事なのは、場所？広さ？それとも人？"}, {"day": 210, "cat": "play", "zh": "你覺得我們最適合的約會季節是哪個？", "ja": "私たちに一番合うデートの季節はどれだと思う？"}, {"day": 211, "cat": "past", "zh": "你小時候以為長大後會怎樣，結果完全不同？", "ja": "子どもの頃想像していた大人と、実際はどう違った？"}, {"day": 212, "cat": "philosophy", "zh": "如果你的恐懼會說話，它會說什麼？", "ja": "あなたの恐れが話せるとしたら、何て言うと思う？"}, {"day": 213, "cat": "future", "zh": "未來一年，你想跟哪位老朋友重新聯絡？", "ja": "これからの一年で、連絡を取り直したい昔の友達はいる？"}, {"day": 214, "cat": "play", "zh": "如果今晚我們互換手機桌布，你會放什麼照片？", "ja": "お互いのスマホの壁紙を変え合うなら、どんな写真にする？"}, {"day": 215, "cat": "past", "zh": "你人生中轉變最大的一年是哪一年？發生了什麼？", "ja": "人生が一番大きく変わった一年はいつ？何があった？"}, {"day": 216, "cat": "philosophy", "zh": "你覺得什麼是真正的「自由」？", "ja": "本当の「自由」って何だと思う？"}, {"day": 217, "cat": "future", "zh": "如果可以設計我們的一天完美行程，你會怎麼排？", "ja": "私たちの完璧な一日をデザインできるなら、どう組み立てる？"}, {"day": 218, "cat": "play", "zh": "你最喜歡對方身體的哪個部分？為什麼？", "ja": "相手の体のどこが一番好き？どうして？"}, {"day": 219, "cat": "past", "zh": "你曾經最想逃離的一個地方或處境是什麼？", "ja": "一番逃げ出したかった場所や状況は何？"}, {"day": 220, "cat": "philosophy", "zh": "你最想跟過去的自己和解的是什麼？", "ja": "過去の自分と和解したいのは、どんなこと？"}, {"day": 221, "cat": "future", "zh": "你希望自己在工作上被記住的是什麼？", "ja": "仕事で、どんな人として覚えられたい？"}, {"day": 222, "cat": "play", "zh": "你想跟對方一起去哪裡跨年？", "ja": "相手と一緒に年越ししたい場所はどこ？"}, {"day": 223, "cat": "past", "zh": "你第一次自己做決定、不用問大人，是什麼事？", "ja": "初めて大人に聞かず自分で決めたことは何？"}, {"day": 224, "cat": "philosophy", "zh": "你覺得人為什麼需要儀式感？", "ja": "人に儀式や節目が必要なのはどうしてだと思う？"}, {"day": 225, "cat": "future", "zh": "有沒有一個地方，你想帶對方去看你曾經生活過的痕跡？", "ja": "自分が昔暮らしていた場所に相手を連れて行くなら、どこを見せたい？"}, {"day": 226, "cat": "play", "zh": "你覺得什麼小驚喜最能讓你開心一整天？", "ja": "どんな小さなサプライズで、一日中嬉しくなる？"}, {"day": 227, "cat": "past", "zh": "你小時候最喜歡跟誰待在一起？為什麼？", "ja": "子どもの頃、一番一緒にいたかった人は誰？どうして？"}, {"day": 228, "cat": "philosophy", "zh": "如果可以預知自己的死期，你想知道嗎？", "ja": "自分の最期の日を知れるとしたら、知りたい？"}, {"day": 229, "cat": "future", "zh": "你覺得我們應該為父母的未來做什麼準備？", "ja": "親の将来のために、私たちは何を準備しておくべきだと思う？"}, {"day": 230, "cat": "play", "zh": "如果我們一起參加比賽，你想比什麼？", "ja": "一緒に何かで競うなら、何がいい？"}, {"day": 231, "cat": "past", "zh": "你曾經收過最傷人的一句話是什麼？你怎麼走出來的？", "ja": "一番傷ついた一言は何？どうやって乗り越えた？"}, {"day": 232, "cat": "philosophy", "zh": "你覺得什麼是「被需要」和「被愛」的差別？", "ja": "「必要とされること」と「愛されること」の違いは何だと思う？"}, {"day": 233, "cat": "future", "zh": "如果未來有機會出國工作一年，你會去嗎？希望對方怎麼做？", "ja": "海外で一年働くチャンスがあったら行く？そのとき相手にどうしてほしい？"}, {"day": 234, "cat": "play", "zh": "你想在什麼地方、什麼時候被對方告白一次（再一次）？", "ja": "相手にどこで、どんなタイミングでもう一度告白されたい？"}, {"day": 235, "cat": "past", "zh": "你以前的夢想清單裡，有哪項已經實現了？", "ja": "昔の夢リストの中で、もう叶ったものはある？"}, {"day": 236, "cat": "philosophy", "zh": "你相信靈魂伴侶這種說法嗎？", "ja": "運命の相手って、本当にいると思う？"}, {"day": 237, "cat": "future", "zh": "你最想跟對方一起跨過的人生難關是什麼？", "ja": "相手と一緒に乗り越えたい人生の壁は何？"}, {"day": 238, "cat": "play", "zh": "你最享受跟對方一起安靜待著的時刻是什麼時候？", "ja": "相手と静かに一緒にいる時間で、一番好きなのはどんなとき？"}, {"day": 239, "cat": "past", "zh": "你跟對方吵架後，哪一次讓你印象最深？學到了什麼？", "ja": "相手と喧嘩して一番印象に残っているのはどれ？何を学んだ？"}, {"day": 240, "cat": "philosophy", "zh": "你覺得什麼時候，退讓是智慧而不是軟弱？", "ja": "どんなとき、譲ることは弱さじゃなく知恵だと思う？"}, {"day": 241, "cat": "future", "zh": "你希望我們的家裡，永遠保留哪個小角落？", "ja": "家の中に、ずっと残しておきたい小さな場所はある？"}, {"day": 242, "cat": "play", "zh": "你想跟對方一起嘗試什麼新的料理或餐廳類型？", "ja": "相手と一緒に挑戦したい新しい料理やお店のジャンルはある？"}, {"day": 243, "cat": "past", "zh": "你小時候的零用錢都花在哪裡？", "ja": "子どもの頃のお小遣い、何に使ってた？"}, {"day": 244, "cat": "philosophy", "zh": "如果你的夢想和現實只能選一個，你怎麼選？", "ja": "夢と現実、どちらかしか選べないならどうする？"}, {"day": 245, "cat": "future", "zh": "如果能給十年後的自己寫一封信，你會寫什麼？", "ja": "10年後の自分に手紙を書くなら、何を書く？"}, {"day": 246, "cat": "play", "zh": "你覺得對方哪個眼神最讓你招架不住？", "ja": "相手のどんな目つきに一番弱い？"}, {"day": 247, "cat": "past", "zh": "你曾經在哪裡看過最美的風景？", "ja": "今まで見た一番きれいな景色はどこ？"}, {"day": 248, "cat": "philosophy", "zh": "你覺得人最深的渴望是什麼？", "ja": "人の一番深い願いって何だと思う？"}, {"day": 249, "cat": "future", "zh": "你覺得我們兩個，誰比較適合管錢？為什麼？", "ja": "お金の管理、どっちが向いていると思う？どうして？"}, {"day": 250, "cat": "play", "zh": "如果我們有一台拍立得，你第一張想拍什麼？", "ja": "チェキがあったら、最初に何を撮りたい？"}, {"day": 251, "cat": "past", "zh": "你第一次覺得錢很重要，是什麼時候？", "ja": "初めてお金の大切さを感じたのはいつ？"}, {"day": 252, "cat": "philosophy", "zh": "你最想改變世界的一件事是什麼？", "ja": "世界を変えられるとしたら、一番変えたいことは何？"}, {"day": 253, "cat": "future", "zh": "未來你想嘗試哪種運動或戶外活動？", "ja": "これから挑戦してみたいスポーツやアウトドアはある？"}, {"day": 254, "cat": "play", "zh": "你最想跟對方一起睡到自然醒的那種早晨長怎樣？", "ja": "相手と一緒にゆっくり寝坊する朝って、どんな感じが理想？"}, {"day": 255, "cat": "past", "zh": "你以前最怕辜負誰的期待？", "ja": "誰の期待を裏切るのが一番怖かった？"}, {"day": 256, "cat": "philosophy", "zh": "你覺得什麼是「傾聽」？你覺得自己被好好聽見過嗎？", "ja": "「耳を傾ける」ってどういうことだと思う？ちゃんと聞いてもらえたと感じたことはある？"}, {"day": 257, "cat": "future", "zh": "如果我們能一起做志工，你想做哪一類？", "ja": "一緒にボランティアをするなら、どんな活動がいい？"}, {"day": 258, "cat": "play", "zh": "你喜歡親吻時燈光亮一點還是暗一點？", "ja": "キスするとき、明かりは明るい方が好き？暗い方が好き？"}, {"day": 259, "cat": "past", "zh": "你小時候有什麼天真的誤會，長大才知道真相？", "ja": "子どもの頃の勘違いで、大人になってから本当のことを知ったものはある？"}, {"day": 260, "cat": "philosophy", "zh": "如果可以消除一種情緒，你會消除哪種？", "ja": "感情を一つなくせるなら、どれをなくす？"}, {"day": 261, "cat": "future", "zh": "你希望我們的關係裡，永遠不要消失的是什麼？", "ja": "私たちの関係から、絶対になくならないでほしいものは何？"}, {"day": 262, "cat": "play", "zh": "你想跟對方一起去哪個市集或展覽？", "ja": "相手と一緒に行きたいマーケットや展覧会はある？"}, {"day": 263, "cat": "past", "zh": "你曾經做過最貼心的一件事，是為誰做的？", "ja": "一番心を込めてしたことは何？誰のためにした？"}, {"day": 264, "cat": "philosophy", "zh": "你覺得年齡對愛情有影響嗎？", "ja": "年齢は愛に影響すると思う？"}, {"day": 265, "cat": "future", "zh": "你想像中白髮蒼蒼的我們，牽手走在哪裡？", "ja": "白髪になった私たち、どこを手をつないで歩いていると思う？"}, {"day": 266, "cat": "play", "zh": "你覺得我們一起笑到肚子痛的回憶是哪次？", "ja": "一緒に笑いすぎてお腹が痛くなった思い出はどれ？"}, {"day": 267, "cat": "past", "zh": "你人生中第一次說「對不起」說得很艱難，是對誰？", "ja": "「ごめん」が一番言いにくかったのは、誰に対して？"}, {"day": 268, "cat": "philosophy", "zh": "你相信人死後還有意識嗎？", "ja": "死んだ後も意識は残ると思う？"}, {"day": 269, "cat": "future", "zh": "有沒有一個夢想，你覺得現在說出來有點不好意思？", "ja": "今言うとちょっと恥ずかしい夢はある？"}, {"day": 270, "cat": "play", "zh": "如果可以一起選一套情侶裝，你想穿什麼風格？", "ja": "お揃いの服を選ぶなら、どんなスタイルがいい？"}, {"day": 271, "cat": "past", "zh": "你以前最常聽的音樂，現在還會聽嗎？", "ja": "昔よく聞いていた音楽、今も聞く？"}, {"day": 272, "cat": "philosophy", "zh": "你覺得什麼是「完整的自己」？", "ja": "「ありのままの自分」ってどういう状態だと思う？"}, {"day": 273, "cat": "future", "zh": "如果明天開始不用工作，你的第一週會怎麼過？", "ja": "明日から働かなくてよくなったら、最初の一週間をどう過ごす？"}, {"day": 274, "cat": "play", "zh": "你最想被對方怎麼誇獎？", "ja": "相手にどう褒められるのが一番嬉しい？"}, {"day": 275, "cat": "past", "zh": "你小時候的家裡，有什麼味道或聲音讓你難忘？", "ja": "子どもの頃の家で、忘れられない匂いや音はあった？"}, {"day": 276, "cat": "philosophy", "zh": "如果你的生活是一首歌，現在是什麼曲風？", "ja": "あなたの生活が歌だとしたら、今はどんなジャンル？"}, {"day": 277, "cat": "future", "zh": "你希望未來我們吵架時，用什麼方式和好？", "ja": "これから喧嘩したとき、どうやって仲直りしたい？"}, {"day": 278, "cat": "play", "zh": "你想跟對方一起在哪裡看星星？", "ja": "相手と一緒に星を見たい場所はどこ？"}, {"day": 279, "cat": "past", "zh": "你曾經在什麼時候，覺得自己被完全理解？", "ja": "どんなときに、完全に理解されたと感じた？"}, {"day": 280, "cat": "philosophy", "zh": "你覺得我們為什麼會想念一個人？", "ja": "人を恋しく思うのはどうしてだと思う？"}, {"day": 281, "cat": "future", "zh": "你覺得人生中最值得花錢的是什麼？", "ja": "人生で一番お金を使う価値があるものは何だと思う？"}, {"day": 282, "cat": "play", "zh": "你覺得什麼樣的觸碰最能讓你安心？", "ja": "どんな触れ方をされると一番安心する？"}, {"day": 283, "cat": "past", "zh": "你第一次搬家（或換學校）的感覺是什麼？", "ja": "初めて引っ越したとき（または転校したとき）、どんな気持ちだった？"}, {"day": 284, "cat": "philosophy", "zh": "你最怕的一句話是什麼？最想聽的一句話呢？", "ja": "一番聞きたくない一言は何？一番聞きたい一言は？"}, {"day": 285, "cat": "future", "zh": "如果我們能住進老房子改建的家，你想要什麼風格？", "ja": "古い家をリフォームして住むなら、どんな雰囲気にしたい？"}, {"day": 286, "cat": "play", "zh": "如果我們一起寫一張願望清單，第一項你想寫什麼？", "ja": "一緒にやりたいことリストを作るなら、最初に何を書く？"}, {"day": 287, "cat": "past", "zh": "你以前最羨慕別人的什麼？現在還羨慕嗎？", "ja": "昔、人の何が一番羨ましかった？今も羨ましい？"}, {"day": 288, "cat": "philosophy", "zh": "你覺得什麼是「界線」？你在關係裡的界線是什麼？", "ja": "「線引き」って何だと思う？二人の関係で、あなたの線引きはどこ？"}, {"day": 289, "cat": "future", "zh": "你希望對方陪你一起面對你最怕的哪件事？", "ja": "一番怖いことの中で、相手に一緒に立ち向かってほしいのはどれ？"}, {"day": 290, "cat": "play", "zh": "你最想跟對方一起體驗哪種節日氣氛？", "ja": "相手と一緒に味わいたい行事の雰囲気はどれ？"}, {"day": 291, "cat": "past", "zh": "你人生中做過最正確的決定是什麼？", "ja": "人生で一番正しかった決断は何？"}, {"day": 292, "cat": "philosophy", "zh": "如果可以跟未來的自己對話，你想問什麼？", "ja": "未来の自分と話せるなら、何を聞きたい？"}, {"day": 293, "cat": "future", "zh": "未來你想在哪裡慶祝我們在一起的第十年？", "ja": "付き合って10年目、どこで祝いたい？"}, {"day": 294, "cat": "play", "zh": "你喜歡對方主動牽手，還是等你來牽？", "ja": "相手から手をつなぐのが好き？それとも自分からつなぎたい？"}, {"day": 295, "cat": "past", "zh": "你小時候有什麼夢想，現在想起來覺得好笑？", "ja": "子どもの頃の夢で、今思い出すと笑えるものはある？"}, {"day": 296, "cat": "philosophy", "zh": "你覺得幸福需要理由嗎？", "ja": "幸せには理由が必要だと思う？"}, {"day": 297, "cat": "future", "zh": "如果可以選擇，你希望我們先有房還是先環遊世界？", "ja": "選べるなら、先に家を買う？それとも世界一周？"}, {"day": 298, "cat": "play", "zh": "你想跟對方一起去哪裡吃一頓奢侈的晚餐？", "ja": "相手と一緒にちょっと贅沢な夕食を食べたい場所はどこ？"}, {"day": 299, "cat": "past", "zh": "你曾經最想跟誰說謝謝，卻一直沒說出口？", "ja": "一番お礼を言いたいのに、まだ言えていない人は誰？"}, {"day": 300, "cat": "philosophy", "zh": "你相信每段相遇都有意義嗎？", "ja": "すべての出会いに意味があると思う？"}, {"day": 301, "cat": "future", "zh": "你覺得我們最需要一起學習的溝通方式是什麼？", "ja": "私たちが一緒に身につけたい話し合い方って、どんなの？"}, {"day": 302, "cat": "play", "zh": "你覺得我們兩個誰的吻比較讓人難忘？（老實說）", "ja": "どっちのキスの方が忘れられないと思う？（正直にね）"}, {"day": 303, "cat": "past", "zh": "你跟對方在一起之前，對感情的想像是什麼？", "ja": "相手と付き合う前、恋愛ってどんなものだと思ってた？"}, {"day": 304, "cat": "philosophy", "zh": "你覺得什麼是「成長的代價」？", "ja": "「成長の代償」って何だと思う？"}, {"day": 305, "cat": "future", "zh": "你希望未來的生活裡，每天都有的一件小事是什麼？", "ja": "これからの暮らしで、毎日あってほしい小さなことは何？"}, {"day": 306, "cat": "play", "zh": "如果今晚我們一起看月亮，你想說什麼？", "ja": "今夜一緒に月を見ながら、何を話したい？"}, {"day": 307, "cat": "past", "zh": "你小時候最喜歡的季節是哪個？有什麼回憶？", "ja": "子どもの頃一番好きだった季節はどれ？どんな思い出がある？"}, {"day": 308, "cat": "philosophy", "zh": "如果你的心是一座花園，現在種著什麼？", "ja": "心が庭だとしたら、今何が育っていると思う？"}, {"day": 309, "cat": "future", "zh": "有沒有一個人，你希望未來能跟他和解或道謝？", "ja": "これから仲直りしたり、お礼を言ったりしたい人はいる？"}, {"day": 310, "cat": "play", "zh": "你最想跟對方一起玩什麼童年遊戲？", "ja": "相手と一緒に遊びたい子どもの頃の遊びはある？"}, {"day": 311, "cat": "past", "zh": "你曾經在哪個夜晚，睡不著想了很多事？在想什麼？", "ja": "眠れずにいろいろ考えた夜はある？何を考えてた？"}, {"day": 312, "cat": "philosophy", "zh": "你覺得人為什麼害怕被拒絕？", "ja": "人はどうして断られるのが怖いんだと思う？"}, {"day": 313, "cat": "future", "zh": "如果我們的故事拍成電影，你希望結局停在哪個畫面？", "ja": "私たちの物語が映画になったら、最後はどんな場面で終わってほしい？"}, {"day": 314, "cat": "play", "zh": "你喜歡被叫醒的方式是什麼？", "ja": "どうやって起こされるのが好き？"}, {"day": 315, "cat": "past", "zh": "你第一次自己存錢買的東西是什麼？", "ja": "初めて貯金して買ったものは何？"}, {"day": 316, "cat": "philosophy", "zh": "你最想證明給誰看？證明什麼？", "ja": "誰に、何を証明したい？"}, {"day": 317, "cat": "future", "zh": "你最想為我們的未來存下的一樣東西是什麼？（不一定是錢）", "ja": "私たちの未来のために残しておきたいものは何？（お金じゃなくてもいい）"}, {"day": 318, "cat": "play", "zh": "你想跟對方一起去哪裡騎腳踏車？", "ja": "相手と一緒にサイクリングしたい場所はどこ？"}, {"day": 319, "cat": "past", "zh": "你以前最怕失去什麼？現在呢？", "ja": "昔一番失うのが怖かったものは何？今は？"}, {"day": 320, "cat": "philosophy", "zh": "你覺得什麼是「愛自己」？你做得到嗎？", "ja": "「自分を愛する」ってどういうことだと思う？できている？"}, {"day": 321, "cat": "future", "zh": "你希望自己老了之後，被別人怎麼形容？", "ja": "年を取ったとき、周りからどう言われたい？"}, {"day": 322, "cat": "play", "zh": "你覺得什麼時候的擁抱最有力量？", "ja": "どんなときのハグが一番力になると思う？"}, {"day": 323, "cat": "past", "zh": "你小時候跟鄰居或同學有什麼難忘的故事？", "ja": "子どもの頃、近所の子や同級生との忘れられない話はある？"}, {"day": 324, "cat": "philosophy", "zh": "如果可以選擇，你希望自己更理性還是更感性？", "ja": "選べるなら、もっと理性的になりたい？感情豊かになりたい？"}, {"day": 325, "cat": "future", "zh": "如果能一起經營一個頻道或帳號，你想分享什麼？", "ja": "一緒にチャンネルやアカウントをやるなら、何を発信したい？"}, {"day": 326, "cat": "play", "zh": "如果我們一起選一首「我們的歌」，你選哪首？", "ja": "「私たちの曲」を選ぶなら、どの曲にする？"}, {"day": 327, "cat": "past", "zh": "你曾經做過最有耐心的一件事是什麼？", "ja": "一番根気よくやったことは何？"}, {"day": 328, "cat": "philosophy", "zh": "你覺得回憶會騙人嗎？", "ja": "思い出は人を騙すことがあると思う？"}, {"day": 329, "cat": "future", "zh": "你覺得我們應該怎麼分配家事，才會長久公平？", "ja": "家事の分担、どうすれば長く公平に続けられると思う？"}, {"day": 330, "cat": "play", "zh": "你最想跟對方一起嘗試什麼放鬆方式：按摩、泡澡，還是冥想？", "ja": "相手と一緒に試したいリラックス法は？マッサージ？お風呂？瞑想？"}, {"day": 331, "cat": "past", "zh": "你人生中遇過最難相處的人，你怎麼應對？", "ja": "一番付き合いにくかった人と、どうやって付き合ってきた？"}, {"day": 332, "cat": "philosophy", "zh": "你相信「時間會治癒一切」嗎？", "ja": "「時間がすべてを癒す」って信じる？"}, {"day": 333, "cat": "future", "zh": "未來你最想聽對方對你說的一句話是什麼？", "ja": "これから、相手に一番言ってほしい言葉は何？"}, {"day": 334, "cat": "play", "zh": "你喜歡對方靠在你肩膀上，還是你靠在對方身上？", "ja": "相手が肩にもたれるのと、あなたが相手にもたれるの、どっちが好き？"}, {"day": 335, "cat": "past", "zh": "你小時候以為的「有錢人生活」長什麼樣子？", "ja": "子どもの頃想像していた「お金持ちの暮らし」ってどんなの？"}, {"day": 336, "cat": "philosophy", "zh": "你覺得什麼是關係裡最難的課題？", "ja": "二人の関係で一番難しいことって何だと思う？"}, {"day": 337, "cat": "future", "zh": "如果人生可以重來一次，你還會選擇遇見對方嗎？在哪裡遇見？", "ja": "人生をやり直せても、相手と出会うことを選ぶ？どこで出会いたい？"}, {"day": 338, "cat": "play", "zh": "你想跟對方一起去哪裡過一個沒有行程的下午？", "ja": "予定を決めずに相手と午後を過ごすなら、どこがいい？"}, {"day": 339, "cat": "past", "zh": "你曾經在哪個瞬間，突然覺得時間過得好快？", "ja": "ふと「時間って早いな」と感じた瞬間はある？"}, {"day": 340, "cat": "philosophy", "zh": "如果你的恐懼和夢想打架，誰通常贏？", "ja": "恐れと夢がぶつかったら、普段どっちが勝つ？"}, {"day": 341, "cat": "future", "zh": "你希望我們一起變老的方式是什麼：慢慢來，還是精彩地衝？", "ja": "一緒に年を取るなら、ゆっくり？それとも思いきり楽しみながら？"}, {"day": 342, "cat": "play", "zh": "你覺得對方什麼時候最有魅力：笑的時候、專注的時候，還是撒嬌的時候？", "ja": "相手が一番魅力的なのは、笑ってるとき？集中してるとき？甘えてるとき？"}, {"day": 343, "cat": "past", "zh": "你第一次意識到父母也會老，是什麼時候？", "ja": "親も年を取るんだと初めて気づいたのはいつ？"}, {"day": 344, "cat": "philosophy", "zh": "你覺得人什麼時候最孤單：一個人時，還是在人群中？", "ja": "人が一番孤独なのは、一人のとき？人混みの中？"}, {"day": 345, "cat": "future", "zh": "有沒有一個目標，你想在今年生日之前完成？", "ja": "今年の誕生日までに達成したい目標はある？"}, {"day": 346, "cat": "play", "zh": "如果可以一起重溫第一次約會，你想改哪個部分？", "ja": "初デートをもう一度やれるなら、どこを変えたい？"}, {"day": 347, "cat": "past", "zh": "你以前最常做的白日夢是什麼？", "ja": "昔よく頭の中で描いていた夢は何だった？"}, {"day": 348, "cat": "philosophy", "zh": "你最想保留的童心是什麼？", "ja": "一番残しておきたい子どもの心は何？"}, {"day": 349, "cat": "future", "zh": "如果我們能擁有一塊地，你想拿來做什麼？", "ja": "土地を持てたら、何に使いたい？"}, {"day": 350, "cat": "play", "zh": "你最想跟對方一起收藏什麼小東西？", "ja": "相手と一緒に集めたい小さなものはある？"}, {"day": 351, "cat": "past", "zh": "你跟對方之間，有哪個回憶是你想好好保存一輩子的？", "ja": "相手との思い出で、一生大切にしたいのはどれ？"}, {"day": 352, "cat": "philosophy", "zh": "你覺得「命運的安排」和「自己的選擇」之間的平衡在哪裡？", "ja": "「運命」と「自分の選択」のバランスって、どこにあると思う？"}, {"day": 353, "cat": "future", "zh": "你希望未來的我們，還保留現在的哪個習慣？", "ja": "未来の私たちにも、今のどんな習慣を残しておきたい？"}, {"day": 354, "cat": "play", "zh": "你喜歡睡前聊聊天，還是安靜抱著睡？", "ja": "寝る前はおしゃべりしたい？それとも静かに抱き合って寝たい？"}, {"day": 355, "cat": "past", "zh": "你小時候有什麼堅持，長大後放下了？", "ja": "子どもの頃こだわっていたけど、大人になって手放したものはある？"}, {"day": 356, "cat": "philosophy", "zh": "如果人生只能留下一句話給後人，你想留什麼？", "ja": "後の世代に一言だけ残せるなら、何を残したい？"}, {"day": 357, "cat": "future", "zh": "你覺得「幸福的老後」需要哪三樣東西？", "ja": "「幸せな老後」に必要なもの、三つ挙げるとしたら？"}, {"day": 358, "cat": "play", "zh": "你想跟對方一起在哪個季節、做什麼只屬於那個季節的事？", "ja": "相手と一緒に、その季節ならではのことをするなら、どの季節に何をしたい？"}, {"day": 359, "cat": "past", "zh": "你曾經最接近放棄夢想的時候，是什麼拉了你一把？", "ja": "夢を諦めかけたとき、何が引き止めてくれた？"}, {"day": 360, "cat": "philosophy", "zh": "你覺得我們兩個的相遇，改變了彼此什麼？", "ja": "私たちの出会いは、お互いの何を変えたと思う？"}, {"day": 361, "cat": "future", "zh": "如果只能選一個願望實現，你會許什麼？", "ja": "一つだけ願いが叶うなら、何をお願いする？"}, {"day": 362, "cat": "play", "zh": "說一個你一直想跟對方一起做、但還沒說出口的小願望。", "ja": "ずっと相手と一緒にやりたいと思いながら、まだ言えていない小さな願いを教えて。"}, {"day": 363, "cat": "past", "zh": "如果能跟小時候的自己說一句話，你會說什麼？", "ja": "子どもの頃の自分に一言言えるなら、何て言う？"}, {"day": 364, "cat": "philosophy", "zh": "說說你心中「活得好」是什麼樣子。", "ja": "あなたにとって「よく生きる」って、どんなこと？"}, {"day": 365, "cat": "future", "zh": "說說你心中「我們的一年後」：那天我們在哪裡、在做什麼？", "ja": "「一年後の私たち」を想像してみて。その日、どこで何をしていると思う？"}];
+var QUESTIONS_DEEP = [{"day": 1, "cat": "future", "zh": "如果有一天真的結婚，你希望婚姻改變我們什麼，又希望什麼絕對不要改變？", "ja": "いつか本当に結婚したら、結婚で変わってほしいことと、絶対に変わらないでほしいことは何？"}, {"day": 2, "cat": "play", "zh": "如果對方突然變成一隻貓一整天，你會怎麼逗牠、又最怕牠闖什麼禍？", "ja": "相手が一日だけ猫になったら、どうからかう？一番心配なイタズラは何？"}, {"day": 3, "cat": "past", "zh": "小時候爸媽吵架時，你通常躲到哪裡，或假裝在做什麼？那時最怕發生什麼？", "ja": "子どもの頃、親が喧嘩してるとき、どこに隠れたり、何をしてるふりをしてた？一番怖かったのは何？"}, {"day": 4, "cat": "philosophy", "zh": "你覺得愛和慾望是同一個東西的兩面，還是根本來自不同的地方？哪一個先出現？", "ja": "愛と欲望って、同じものの表と裏だと思う？それとも出どころが違う？どっちが先に来る？"}, {"day": 5, "cat": "future", "zh": "你最怕我們在不知不覺中，變成什麼樣的伴侶？", "ja": "気づかないうちに、どんなカップルになってしまうのが一番怖い？"}, {"day": 6, "cat": "play", "zh": "你通常在什麼情況下最容易對對方有慾望：洗完澡後、運動後，還是對方認真做事的時候？", "ja": "相手にその気になりやすいのはどんなとき？お風呂上がり？運動の後？真剣に何かしてるとき？"}, {"day": 7, "cat": "past", "zh": "在家裡，你最需要看誰的臉色？那種小心翼翼，現在還會出現在哪些時候？", "ja": "家では誰の顔色を一番うかがってた？その気の遣い方、今もどんなときに出てくる？"}, {"day": 8, "cat": "philosophy", "zh": "如果慾望有一天變淡了，愛還剩下什麼？你怕那一天嗎？", "ja": "欲望がいつか薄れたら、愛には何が残る？その日が来るのが怖い？"}, {"day": 9, "cat": "future", "zh": "如果感情開始變淡，你覺得最早會出現的警訊是什麼？", "ja": "気持ちが薄れ始めたら、最初にどんなサインが出ると思う？"}, {"day": 10, "cat": "play", "zh": "如果我們參加默契大考驗，你覺得第一題就出糗的會是哪一題？", "ja": "二人で以心伝心クイズに出たら、最初に外しそうな問題は何だと思う？"}, {"day": 11, "cat": "past", "zh": "小時候你最常被拿來跟誰比較？那些話後來變成你心裡的什麼聲音？", "ja": "子どもの頃、誰と比べられることが多かった？その言葉は今、頭の中でどんな声になってる？"}, {"day": 12, "cat": "philosophy", "zh": "你愛的是對方這個人，還是愛著被對方愛著的自己？怎麼分辨？", "ja": "愛してるのは相手その人？それとも相手に愛されてる自分？どうやって見分ける？"}, {"day": 13, "cat": "future", "zh": "未來同住之後，手機、訊息和個人空間的界線，你希望怎麼劃？", "ja": "一緒に住むようになったら、スマホやメッセージ、自分のスペースの境界線はどうしたい？"}, {"day": 14, "cat": "play", "zh": "親密時，你最能感受到對方想要你的是眼神、話語，還是觸碰的方式？為什麼？", "ja": "親密なとき、相手に求められてるって一番感じるのは、目つき？言葉？触り方？どうして？"}, {"day": 15, "cat": "past", "zh": "家人稱讚你時，你通常相信嗎？有沒有一句稱讚，你到現在都還記得？", "ja": "家族に褒められたとき、素直に信じられた？今も覚えてる褒め言葉はある？"}, {"day": 16, "cat": "philosophy", "zh": "嫉妒對你來說是愛的證據，還是沒安全感的證據？兩者能同時成立嗎？", "ja": "嫉妬って、愛の証拠だと思う？それとも自信のなさの証拠？両方同時ってありえる？"}, {"day": 17, "cat": "future", "zh": "你每週需要多少完全屬於自己的時間，才不會覺得被關係吞掉？", "ja": "関係に飲み込まれないために、一週間にどれくらい一人の時間が必要だと思う？"}, {"day": 18, "cat": "play", "zh": "如果對方睡著時說夢話，你最希望聽到什麼爆料？", "ja": "相手が寝言を言ったら、どんな暴露話を聞きたい？"}, {"day": 19, "cat": "past", "zh": "你小時候受過最不公平的一次責罵或處罰是什麼？當時為什麼沒有替自己說話？", "ja": "子どもの頃、一番理不尽だと思った叱られ方や罰は何？そのときどうして言い返せなかった？"}, {"day": 20, "cat": "philosophy", "zh": "你會嫉妒對方的過去嗎——那些在你出現之前就陪過對方的人？那種嫉妒合理嗎？", "ja": "相手の過去に嫉妬することある？自分が現れる前に相手のそばにいた人たちに。それって筋が通ってる？"}, {"day": 21, "cat": "future", "zh": "有了伴侶之後，你覺得各自的朋友圈應該保留到什麼程度？異性朋友的界線又在哪裡？", "ja": "恋人ができても、自分の友達との付き合いはどこまで残したい？異性の友達との境界線はどこ？"}, {"day": 22, "cat": "play", "zh": "你心裡有沒有一個一直沒說出口、想和對方試試看的親密幻想？願意說到什麼程度？", "ja": "まだ言えてないけど、相手と試してみたい親密な妄想はある？どこまで話せる？"}, {"day": 23, "cat": "past", "zh": "你家以前有什麼規矩，現在回頭看覺得很傷人，或其實是大人自己的不安？", "ja": "昔の家にあった決まりで、今思うと傷つくものや、大人の不安から来てたものはある？"}, {"day": 24, "cat": "philosophy", "zh": "佔有慾到哪一條線為止是「在乎」，超過就變成「控制」？你自己的線在哪？", "ja": "独占欲って、どこまでが「大事に思ってる」で、どこからが「支配」になる？自分の線はどこ？"}, {"day": 25, "cat": "future", "zh": "你覺得跟前任保持聯絡到什麼程度算合理？什麼情況會讓你不安？", "ja": "元恋人と連絡を取り合うのはどこまでなら平気？どんな状況だと不安になる？"}, {"day": 26, "cat": "play", "zh": "如果我們被困在電梯三小時，你會先講笑話、玩遊戲，還是把零食藏起來獨享？", "ja": "エレベーターに3時間閉じ込められたら、まず冗談を言う？ゲームする？お菓子を隠して独り占めする？"}, {"day": 27, "cat": "past", "zh": "你曾經覺得爸媽比較偏愛兄弟姊妹，或比較偏愛你嗎？那種感覺留下了什麼？", "ja": "親が兄弟姉妹の方を可愛がってる、あるいは自分の方を可愛がってると感じたことはある？その感覚は今も何か残してる？"}, {"day": 28, "cat": "philosophy", "zh": "如果對方手機跳出一則曖昧訊息，你會看嗎？看了之後，錯的是藏訊息的人還是偷看的人？", "ja": "相手のスマホに怪しいメッセージが来たら、見る？見たとして、悪いのは隠した方？盗み見た方？"}, {"day": 29, "cat": "future", "zh": "未來什麼事情最容易讓你吃醋？你希望對方怎麼讓你安心，而不是只說「想太多」？", "ja": "これから一番嫉妬しそうなのはどんなこと？「考えすぎ」で終わらせず、相手にどう安心させてほしい？"}, {"day": 30, "cat": "play", "zh": "你覺得自己的身體哪個部位最敏感？對方碰到時你通常有什麼反應？", "ja": "自分の体のどこが一番敏感？相手に触られたら、普段どう反応しちゃう？"}, {"day": 31, "cat": "past", "zh": "你第一次察覺家裡經濟有壓力，是看到或聽到什麼？從那之後你花錢變得怎麼樣？", "ja": "家の経済が苦しいと初めて気づいたのは、何を見たり聞いたりしたとき？それからお金の使い方はどう変わった？"}, {"day": 32, "cat": "philosophy", "zh": "承諾是不是一種自願放棄自由？那放棄之後，人還自由嗎？", "ja": "約束って、自分から自由を手放すこと？手放した後も、人は自由でいられる？"}, {"day": 33, "cat": "future", "zh": "你對「出軌」的定義是什麼？曖昧聊天、看直播打賞、跟別人談心，哪些算越界？", "ja": "「浮気」の定義って何だと思う？曖昧なやり取り、配信への投げ銭、誰かと深く語り合うこと、どれが一線を越えてる？"}, {"day": 34, "cat": "play", "zh": "如果對方能瞬間學會一項才藝來逗你開心，你想看什麼表演？", "ja": "相手が一瞬で何か芸を覚えて笑わせてくれるなら、何を見たい？"}, {"day": 35, "cat": "past", "zh": "你第一次看到爸媽哭，是什麼時候？那一刻你對大人的看法有什麼改變？", "ja": "親が泣くのを初めて見たのはいつ？そのとき、大人への見方はどう変わった？"}, {"day": 36, "cat": "philosophy", "zh": "你覺得一對一是人的天性，還是社會教出來的規則？如果沒人會知道，你的答案會變嗎？", "ja": "一対一って人間の本能だと思う？それとも社会に教わったルール？誰にもバレないとしたら、答えは変わる？"}, {"day": 37, "cat": "future", "zh": "如果對方真的背叛了你，關係還有修復的可能嗎？需要什麼條件，你才願意再試一次？", "ja": "相手に本当に裏切られたら、関係を修復できる可能性はある？もう一度やり直すには何が必要？"}, {"day": 38, "cat": "play", "zh": "兩人親密之後，你最喜歡怎麼收尾：抱著聊天、一起洗澡，還是馬上吃宵夜？", "ja": "親密な時間のあと、どう締めるのが一番好き？抱き合って話す？一緒にお風呂？すぐ夜食？"}, {"day": 39, "cat": "past", "zh": "有沒有哪個你很信任的大人，曾經讓你很失望？你後來還能相信他嗎？", "ja": "信頼してた大人にがっかりしたことはある？その後もその人を信じられた？"}, {"day": 40, "cat": "philosophy", "zh": "如果每天都要重新選擇一次留在對方身邊，你覺得自己會連續選多久？是什麼讓你繼續選？", "ja": "毎日「相手のそばにいる」って選び直すとしたら、どれくらい続けられると思う？選び続ける理由は何？"}, {"day": 41, "cat": "future", "zh": "你覺得什麼情況下，分開比勉強在一起更負責任？", "ja": "どんな状況なら、無理に一緒にいるより別れる方が責任ある選択だと思う？"}, {"day": 42, "cat": "play", "zh": "如果對方能看見你腦袋裡的彈幕一整天，你最怕哪一句被看見？", "ja": "相手に頭の中のコメントが一日見えたら、どの一言を見られるのが一番怖い？"}, {"day": 43, "cat": "past", "zh": "學生時代，你有沒有被排除在朋友圈或分組之外過？你當時假裝不在乎，還是直接躲開？", "ja": "学生時代、友達の輪やグループ分けから外されたことはある？平気なふりをした？それとも避けた？"}, {"day": 44, "cat": "philosophy", "zh": "如果對方比你早離開這個世界，你希望對方留給你什麼——一句話、一件東西，還是一種活法？", "ja": "相手が先にこの世を去るとしたら、何を残してほしい？一言？物？それとも生き方？"}, {"day": 45, "cat": "future", "zh": "如果要對對方許一個不浪漫、但很實際的承諾，你會許什麼？", "ja": "相手にロマンチックじゃないけど現実的な約束を一つするなら、何を約束する？"}, {"day": 46, "cat": "play", "zh": "你喜歡親密前先慢慢調情，還是氣氛對了就直接開始？大概多久才剛好？", "ja": "親密になる前はゆっくりムード作りしたい？雰囲気が合えばすぐ始めたい？どのくらいがちょうどいい？"}, {"day": 47, "cat": "past", "zh": "你曾經因為外表、口音、成績或其他原因被取笑嗎？當時有大人幫你嗎？", "ja": "見た目や話し方、成績なんかでからかわれたことはある？そのとき大人は助けてくれた？"}, {"day": 48, "cat": "philosophy", "zh": "你怕死亡本身，還是怕痛、怕消失、還是怕留下的人難過？哪一種最真實？", "ja": "怖いのは死そのもの？痛み？消えること？それとも残される人が悲しむこと？一番本当なのはどれ？"}, {"day": 49, "cat": "future", "zh": "吵架時，哪些話或行為是你心中的紅線，一旦碰到就很難原諒？", "ja": "喧嘩のとき、どんな言葉や行動が絶対に越えちゃいけない一線だと思う？"}, {"day": 50, "cat": "play", "zh": "如果我們一起去參加變裝派對，你想把對方打扮成什麼，自己又扮什麼？", "ja": "二人で仮装パーティーに行くなら、相手を何に変身させたい？自分は何になる？"}, {"day": 51, "cat": "past", "zh": "老師曾經在全班面前讓你很難堪嗎？那件事影響你之後敢不敢發言？", "ja": "先生にクラスの前で恥ずかしい思いをさせられたことはある？それから発言するのが怖くなった？"}, {"day": 52, "cat": "philosophy", "zh": "你希望自己的葬禮是什麼氣氛？誰哭你會最不忍心，誰笑你反而會放心？", "ja": "自分の葬式はどんな雰囲気がいい？誰に泣かれると一番つらい？誰が笑ってたら安心する？"}, {"day": 53, "cat": "future", "zh": "吵架後你需要多久冷靜？你希望我們訂什麼規則，避免冷戰拖太久？", "ja": "喧嘩した後、落ち着くのにどれくらい時間が必要？冷戦が長引かないように、どんなルールを決めたい？"}, {"day": 54, "cat": "play", "zh": "你對「在熟悉的地方以外親密」有什麼想法？哪種場景最讓你心動、哪種完全不行？", "ja": "いつもの場所じゃないところで親密になるの、どう思う？どんな場面にドキッとする？絶対無理なのは？"}, {"day": 55, "cat": "past", "zh": "你有沒有藏過考卷，或謊報成績？最怕爸媽知道後的哪種反應？", "ja": "テストを隠したり、点数を嘘ついたりしたことはある？親のどんな反応が一番怖かった？"}, {"day": 56, "cat": "philosophy", "zh": "跟對方在一起卻還是覺得孤單的時候，你會說出口，還是自己消化？為什麼？", "ja": "相手と一緒にいるのに寂しいとき、正直に言う？それとも一人で抱える？どうして？"}, {"day": 57, "cat": "future", "zh": "遇到買房、搬家、換工作這種大事，兩個人意見相反時，誰有最後決定權？還是誰都不能否決？", "ja": "家を買う、引っ越す、仕事を変えるみたいな大きな決断で意見が割れたら、最後は誰が決める？それとも拒否権なし？"}, {"day": 58, "cat": "play", "zh": "如果對方突然用播音員腔調跟你說話一整天，你能忍多久才笑出來？", "ja": "相手が一日中アナウンサーみたいな口調で話したら、笑わずにどれくらい耐えられる？"}, {"day": 59, "cat": "past", "zh": "你曾經作弊、抄作業，或讓別人替你背黑鍋嗎？事後最過意不去的是什麼？", "ja": "カンニングしたり宿題を写したり、人のせいにしたりしたことはある？後で一番引っかかったのは何？"}, {"day": 60, "cat": "philosophy", "zh": "你需要獨處的時候，怕對方覺得被推開嗎？要怎麼說，才不像在拒絕？", "ja": "一人になりたいとき、相手に拒まれてるって思われるのが怖い？どう言えば拒絶に聞こえない？"}, {"day": 61, "cat": "future", "zh": "如果兩個人的事業機會互相衝突，例如一個要去外地升職、一個想留在原地，你覺得應該優先考慮誰？為什麼？", "ja": "二人の仕事のチャンスがぶつかったら、例えば一人は転勤で昇進、もう一人は今の場所に残りたい場合、どっちを優先すべきだと思う？どうして？"}, {"day": 62, "cat": "play", "zh": "對方穿什麼樣的內衣或睡衣最能勾起你的慾望？款式、顏色，還是若隱若現的感覺？", "ja": "相手がどんな下着やパジャマを着ると一番その気になる？形？色？チラッと見える感じ？"}, {"day": 63, "cat": "past", "zh": "你小時候有沒有拿過不屬於你的東西？後來有還回去或承認嗎？", "ja": "子どもの頃、自分のものじゃないものを取ったことはある？後で返したり、白状したりした？"}, {"day": 64, "cat": "philosophy", "zh": "如果拿掉工作、家人身分和「對方的伴侶」這個標籤，你還剩下什麼是你？", "ja": "仕事も、家族としての立場も、「相手のパートナー」っていう肩書きも取ったら、自分に何が残る？"}, {"day": 65, "cat": "future", "zh": "為了對方的夢想，你願意搬去另一個國家嗎？犧牲到什麼程度，是你心裡的上限？", "ja": "相手の夢のために、別の国へ引っ越せる？どこまでの犠牲なら受け入れられる？"}, {"day": 66, "cat": "play", "zh": "如果我們開一家專賣奇怪口味的冰淇淋店，你會發明什麼口味逼對方試吃？", "ja": "変な味のアイス屋さんを二人で開くなら、どんな味を作って相手に試食させる？"}, {"day": 67, "cat": "past", "zh": "你弄壞過家裡什麼東西，然後藏起來或嫁禍給別人嗎？最後怎麼被發現的？", "ja": "家のものを壊して隠したり、人のせいにしたりしたことはある？最後はどうやってバレた？"}, {"day": 68, "cat": "philosophy", "zh": "十年前的你和現在的你，還是同一個人嗎？如果是，是什麼把你們連在一起？", "ja": "10年前の自分と今の自分って、同じ人？同じだと思うなら、何が二人を繋いでる？"}, {"day": 69, "cat": "future", "zh": "如果必須遠距離，你能接受多久？什麼條件下，你會覺得這段關係撐不下去了？", "ja": "遠距離にならなきゃいけないとしたら、どれくらいまで耐えられる？どんな条件だと、もう無理だと思う？"}, {"day": 70, "cat": "play", "zh": "親密時你喜歡聽音樂嗎？什麼音樂會助興、什麼音樂會讓你瞬間出戲？", "ja": "親密なとき音楽はかけたい？どんな曲だと盛り上がる？どんな曲だと一気に冷める？"}, {"day": 71, "cat": "past", "zh": "你對家人或朋友說過最大的一個謊是什麼？維持那個謊，最累的是哪一部分？", "ja": "家族や友達についた一番大きな嘘は何？その嘘を続ける中で一番しんどかったのはどこ？"}, {"day": 72, "cat": "philosophy", "zh": "你對自己身體最沒自信的地方，是真的不好看，還是被別人的眼光教出來的？", "ja": "自分の体で一番自信がないところ、本当に見た目が悪い？それとも他人の目に教え込まれたもの？"}, {"day": 73, "cat": "future", "zh": "事業上，你想爬到哪裡才覺得「夠了」？再往上爬要付出的代價，你願意付嗎？", "ja": "仕事でどこまで行けば「もう十分」って思える？それ以上を目指す代償を払う覚悟はある？"}, {"day": 74, "cat": "play", "zh": "如果對方變成你的專屬管家一天，你第一個下的命令是什麼？", "ja": "相手が一日だけ専属執事になったら、最初の命令は何？"}, {"day": 75, "cat": "past", "zh": "朋友曾經把你的秘密說出去嗎？從那之後，你分享心事的方式有什麼改變？", "ja": "友達に秘密をばらされたことはある？それから悩みを話す相手の選び方は変わった？"}, {"day": 76, "cat": "philosophy", "zh": "在對方面前裸著身體和裸著心，哪一個比較難？難在哪？", "ja": "相手の前で体をさらすのと、心をさらすの、どっちが難しい？何が難しい？"}, {"day": 77, "cat": "future", "zh": "如果對方的收入變成你的三倍，你會開心、壓力大，還是開始擔心自己在關係裡的位置？", "ja": "相手の収入が自分の三倍になったら、嬉しい？プレッシャーを感じる？それとも関係の中での自分の立場が不安になる？"}, {"day": 78, "cat": "play", "zh": "你曾經因為太想念對方的身體而睡不著嗎？那時候你通常怎麼處理？", "ja": "相手の体が恋しくて眠れなかったことはある？そのときどうしてた？"}, {"day": 79, "cat": "past", "zh": "有沒有一個曾經很好的朋友，後來就這樣淡了？你後悔沒有主動聯絡嗎？", "ja": "昔すごく仲がよかったのに、自然と疎遠になった友達はいる？自分から連絡しなかったことを後悔してる？"}, {"day": 80, "cat": "philosophy", "zh": "你有沒有對自己的慾望感到羞恥過？那份羞恥是誰放進你心裡的？", "ja": "自分の欲望を恥ずかしいと思ったことある？その恥ずかしさ、誰に植えつけられたものだと思う？"}, {"day": 81, "cat": "future", "zh": "如果對方想辭職去追夢，你願意支持多久？需要先談好哪些條件？", "ja": "相手が夢を追って仕事を辞めたいと言ったら、どれくらい支えられる？先にどんな条件を話し合いたい？"}, {"day": 82, "cat": "play", "zh": "如果我們一起玩真心話大冒險，你最怕被抽到什麼大冒險？", "ja": "二人で「真実か挑戦か」ゲームをしたら、一番怖い挑戦は何？"}, {"day": 83, "cat": "past", "zh": "你曾經為了融入一個團體，假裝喜歡某件事或某種人嗎？那段時間最累的是什麼？", "ja": "グループに馴染むために、何かや誰かを好きなふりをしたことはある？その時期、一番疲れたのは何？"}, {"day": 84, "cat": "philosophy", "zh": "親密到什麼程度會讓你想逃，距離遠到什麼程度會讓你不安？你的舒適圈在哪？", "ja": "どれくらい近づくと逃げたくなる？どれくらい離れると不安になる？心地いい距離はどこ？"}, {"day": 85, "cat": "future", "zh": "如果要創業，你願意拿出共同存款的多少比例去冒險？失敗到什麼程度就該停？", "ja": "起業するなら、二人の貯金の何割まで賭けられる？どこまで失敗したら止めるべきだと思う？"}, {"day": 86, "cat": "play", "zh": "親密時你喜歡親吻和撫摸的節奏慢一點、急一點，還是忽快忽慢？", "ja": "親密なとき、キスや触り方のリズムはゆっくり？激しめ？緩急つける感じ？どれが好き？"}, {"day": 87, "cat": "past", "zh": "別人曾經給你貼過什麼標籤，讓你到現在還會不自覺照著那個標籤活？", "ja": "人から貼られたレッテルで、今も無意識にその通りに振る舞ってしまうものはある？"}, {"day": 88, "cat": "philosophy", "zh": "伴侶之間可以有永遠不說的秘密嗎？還是「不說」本身就是一種背叛？", "ja": "パートナー同士でも、一生言わない秘密ってあっていい？それとも言わないこと自体が裏切り？"}, {"day": 89, "cat": "future", "zh": "如果努力了十年，夢想還是沒有實現，你希望自己怎麼重新看待人生？", "ja": "10年頑張っても夢が叶わなかったら、人生をどう捉え直したい？"}, {"day": 90, "cat": "play", "zh": "如果對方有一天突然變得超級黏人，你會享受還是想逃跑？說說最誇張的想像。", "ja": "相手が急にめちゃくちゃ甘えん坊になったら、嬉しい？逃げたい？一番すごい想像を教えて。"}, {"day": 91, "cat": "past", "zh": "身體開始發育時，最讓你不自在的是什麼？當時有人好好跟你解釋嗎？", "ja": "体が大人に近づき始めた頃、一番落ち着かなかったのは何？そのとき誰かちゃんと説明してくれた？"}, {"day": 92, "cat": "philosophy", "zh": "如果真相會傷害對方、謊言能保護對方，你選哪個？你希望對方對你做同樣的選擇嗎？", "ja": "真実が相手を傷つけて、嘘が相手を守るとしたら、どっちを選ぶ？相手にも同じ選択をしてほしい？"}, {"day": 93, "cat": "future", "zh": "如果五十歲時必須換跑道，你想轉去做什麼完全不同的事？", "ja": "50歳で仕事を変えなきゃいけなくなったら、全然違う何をやってみたい？"}, {"day": 94, "cat": "play", "zh": "你對使用情趣用品的接受度到哪裡？好奇想試的、絕對不想碰的各是什麼？", "ja": "大人のおもちゃを使うこと、どこまで大丈夫？試してみたいものと、絶対触りたくないものは？"}, {"day": 95, "cat": "past", "zh": "有沒有一句關於你外表的評論，過了很多年你還忘不掉？是誰說的？", "ja": "見た目について言われた言葉で、何年経っても忘れられないものはある？誰に言われた？"}, {"day": 96, "cat": "philosophy", "zh": "如果只能救一個：對方，或五個陌生人，你選誰？選完之後你還喜歡自己嗎？", "ja": "一人しか救えないとしたら、相手と見知らぬ5人、どっちを選ぶ？選んだ後も自分のこと好きでいられる？"}, {"day": 97, "cat": "future", "zh": "如果突然變得很有名，你最不願意犧牲的是哪一部分生活？", "ja": "急に有名になったら、生活のどの部分を一番犠牲にしたくない？"}, {"day": 98, "cat": "play", "zh": "如果我們參加情侶舞蹈比賽卻完全沒練，你會用什麼招式蒙混過關？", "ja": "二人でダンス大会に出るのに全然練習してなかったら、どうごまかす？"}, {"day": 99, "cat": "past", "zh": "你最在意自己身材或體重的是哪個時期？是什麼事情讓那種在意變得特別強？", "ja": "体型や体重が一番気になってた時期はいつ？何があって、そこまで気になるようになった？"}, {"day": 100, "cat": "philosophy", "zh": "如果對方重病、藥貴到買不起，你會去偷嗎？愛能替偷竊辯護到什麼程度？", "ja": "相手が重い病気で、薬が高くて買えなかったら、盗む？愛は盗みをどこまで正当化できる？"}, {"day": 101, "cat": "future", "zh": "如果能回去讀書，你想認真學哪個領域？是為了賺錢，還是純粹滿足好奇心？", "ja": "もう一度勉強できるなら、どの分野を本気で学びたい？お金のため？それとも純粋な好奇心？"}, {"day": 102, "cat": "play", "zh": "你喜歡親密事先約好今晚，還是完全靠當下氣氛突然發生？", "ja": "親密なときは、前もって今夜って決めておきたい？それともその場の雰囲気で急に始まる方が好き？"}, {"day": 103, "cat": "past", "zh": "你曾經拿自己身體的哪個部分跟別人比較，越比越自卑？", "ja": "体のどこを人と比べて、どんどん自信をなくしてた？"}, {"day": 104, "cat": "philosophy", "zh": "沒人看見、也不會有後果的時候，你還會做「對的事」嗎？那才是真正的你嗎？", "ja": "誰も見てなくて、結果も何も起きないとき、それでも「正しいこと」をする？それが本当の自分？"}, {"day": 105, "cat": "future", "zh": "你想把哪一種語言學到能吵架、開玩笑、談心的程度？那個語言背後的文化，什麼最吸引你？", "ja": "どの言語を、喧嘩も冗談も本音の話もできるくらいまで身につけたい？その文化の何に一番惹かれる？"}, {"day": 106, "cat": "play", "zh": "如果對方能讀心五分鐘，你會故意在心裡想什麼來整對方？", "ja": "相手が5分だけ心を読めたら、わざと何を考えてからかう？"}, {"day": 107, "cat": "past", "zh": "你有沒有因為皮膚、頭髮或牙齒的問題，避開拍照或不想見人過？", "ja": "肌や髪、歯のことで、写真を避けたり人に会いたくなかったりしたことはある？"}, {"day": 108, "cat": "philosophy", "zh": "出軌一次但真心悔改，和一輩子精神上不在場，哪一個比較難原諒？", "ja": "一度浮気して本気で反省してるのと、一生心がここにないの、どっちが許しにくい？"}, {"day": 109, "cat": "future", "zh": "你想留下一件什麼樣的作品或紀錄，證明自己認真活過？", "ja": "自分が本気で生きた証として、どんな作品や記録を残したい？"}, {"day": 110, "cat": "play", "zh": "你覺得性愛在我們的關係裡有多重要？如果有一陣子沒做，你會怎麼想、怎麼開口？", "ja": "私たちの関係で、セックスってどれくらい大事？しばらくなかったら、どう思って、どう切り出す？"}, {"day": 111, "cat": "past", "zh": "你身上有沒有一道傷疤，每次看到都會想起某段不太好受的經歷？", "ja": "体に、見るたびにあまり思い出したくない出来事を思い出す傷跡はある？"}, {"day": 112, "cat": "philosophy", "zh": "身體的背叛和心裡的背叛，哪一個更像背叛？為什麼？", "ja": "体の裏切りと心の裏切り、どっちがより裏切りだと思う？どうして？"}, {"day": 113, "cat": "future", "zh": "如果我們交換身體一個月，你最想偷偷用對方的身體做什麼？又最怕對方拿你的身體做什麼？", "ja": "一か月体を入れ替わったら、相手の体でこっそり何をしてみたい？逆に、自分の体で何をされるのが一番怖い？"}, {"day": 114, "cat": "play", "zh": "如果我們一起養一隻會說話的鸚鵡，你最怕牠學會哪句話到處講？", "ja": "二人でしゃべるオウムを飼ったら、どの言葉を覚えて言いふらすのが一番怖い？"}, {"day": 115, "cat": "past", "zh": "你曾經因為穿的衣服或鞋子太舊、不是名牌，而覺得抬不起頭嗎？", "ja": "服や靴が古かったりブランドじゃなかったりして、恥ずかしく感じたことはある？"}, {"day": 116, "cat": "philosophy", "zh": "你相信無條件的愛嗎？如果對方變成完全不同的人，你的愛還在嗎？", "ja": "無条件の愛って信じる？相手が全然違う人になっても、愛は残る？"}, {"day": 117, "cat": "future", "zh": "哪一個夢想，你其實有點怕實現之後，會發現沒有想像中快樂？", "ja": "どの夢が、叶った後に想像ほど嬉しくないんじゃないかって、ちょっと怖い？"}, {"day": 118, "cat": "play", "zh": "你有沒有哪個部位平常不喜歡被碰、親密時卻很喜歡？反過來呢？", "ja": "普段触られるのは嫌なのに、親密なときは好きな場所はある？逆は？"}, {"day": 119, "cat": "past", "zh": "有沒有一段時期的照片，你特別不想看，甚至刪掉很多？那時候的你怎麼了？", "ja": "あまり見たくなくて、たくさん消してしまった時期の写真はある？その頃、何があった？"}, {"day": 120, "cat": "philosophy", "zh": "怎麼分辨「還愛著」和「只是習慣了」？你怕自己有一天分不出來嗎？", "ja": "「まだ愛してる」と「ただ慣れてるだけ」、どう見分ける？いつか分からなくなるのが怖い？"}, {"day": 121, "cat": "future", "zh": "為了避免七十歲時後悔，你覺得現在最該冒的一個險是什麼？", "ja": "70歳で後悔しないために、今一番冒すべきリスクは何だと思う？"}, {"day": 122, "cat": "play", "zh": "如果對方要請你環遊世界，但只能搭最慢的交通工具，你還去嗎？", "ja": "相手が旅行をプレゼントしてくれるけど、一番遅い乗り物しか使えなかったら、それでも行く？"}, {"day": 123, "cat": "past", "zh": "你曾經在別人面前吃東西時很不自在嗎？是怕吃相、食量，還是怕被評論？", "ja": "人の前で食べるのが落ち着かなかったことはある？食べ方？量？それとも何か言われること？"}, {"day": 124, "cat": "philosophy", "zh": "如果我們交換身體一個月，你第一件想用對方的身體做的事是什麼？最怕被發現的是什麼？", "ja": "一か月体が入れ替わったら、相手の体でまず何をしたい？一番バレたくないのは何？"}, {"day": 125, "cat": "future", "zh": "收入、存款和負債，伴侶之間應該全部公開嗎？私房錢可以保留到什麼程度？", "ja": "収入、貯金、借金は、恋人同士で全部オープンにすべき？へそくりはどこまで許されると思う？"}, {"day": 126, "cat": "play", "zh": "吵架後你會想用親密來和好嗎？還是必須先把話說清楚才有心情？", "ja": "喧嘩のあと、親密になって仲直りしたい？それとも先にちゃんと話さないとその気になれない？"}, {"day": 127, "cat": "past", "zh": "體育課或運動時，你有沒有當眾出糗到想消失的經驗？現在還影響你運動嗎？", "ja": "体育や運動のときに、消えてしまいたくなるくらい恥ずかしかったことはある？今も運動する気持ちに影響してる？"}, {"day": 128, "cat": "philosophy", "zh": "如果只能聽見對方一個人的心聲，而且關不掉，你要這個超能力嗎？第一天會聽到什麼？", "ja": "相手の心の声だけ、しかも消せないとしたら、その能力ほしい？初日は何が聞こえると思う？"}, {"day": 129, "cat": "future", "zh": "每個月有多少金額，是你可以完全不用跟對方報備、愛怎麼花就怎麼花的？", "ja": "月にいくらまでなら、相手に報告なしで自由に使っていいと思う？"}, {"day": 130, "cat": "play", "zh": "如果我們互換衣櫃一週，你覺得誰的穿搭會先崩潰？", "ja": "一週間クローゼットを交換したら、どっちのコーデが先に崩壊すると思う？"}, {"day": 131, "cat": "past", "zh": "你小時候問身體或性方面的問題時，大人是怎麼回應的？那讓你之後敢問嗎？", "ja": "子どもの頃、体や性のことを聞いたとき、大人はどう答えた？それから聞きやすくなった？聞きにくくなった？"}, {"day": 132, "cat": "philosophy", "zh": "如果對方被複製出一個一模一樣的分身，兩個都說愛你，你怎麼選？選錯了算出軌嗎？", "ja": "相手がそっくりに複製されて、二人とも愛してるって言ったら、どう選ぶ？間違えたら浮気になる？"}, {"day": 133, "cat": "future", "zh": "買超過多少錢的東西，你覺得應該先跟對方商量？", "ja": "いくら以上の買い物なら、先に相手に相談すべきだと思う？"}, {"day": 134, "cat": "play", "zh": "你覺得前戲對你來說有多重要？少了哪一步你會覺得不夠投入？", "ja": "前戯ってどれくらい大事？何が足りないと、気持ちが入りにくい？"}, {"day": 135, "cat": "past", "zh": "你住院或做檢查時，最脆弱的一刻是什麼？那時最希望誰在旁邊？", "ja": "入院したり検査を受けたりしたとき、一番弱くなった瞬間はいつ？そのとき誰にそばにいてほしかった？"}, {"day": 136, "cat": "philosophy", "zh": "當我們的身體都老了、不好看了，你覺得慾望會變成什麼形狀？", "ja": "二人の体が年を取って、見た目も変わったら、欲望はどんな形になると思う？"}, {"day": 137, "cat": "future", "zh": "你能接受哪一種負債：房貸、車貸、創業貸款，還是完全不想欠錢？為什麼？", "ja": "どんな借金なら受け入れられる？住宅ローン？車のローン？起業資金？それとも借金自体が嫌？どうして？"}, {"day": 138, "cat": "play", "zh": "如果對方變成手機裡的語音助理，你會故意問什麼問題逗對方？", "ja": "相手がスマホの音声アシスタントになったら、わざと何を聞いてからかう？"}, {"day": 139, "cat": "past", "zh": "你生重病或受傷休養時，誰的陪伴讓你意外，誰的缺席又讓你記到現在？", "ja": "大きな病気や怪我で休んでたとき、意外に支えてくれた人は誰？来てくれなくて今も覚えてる人はいる？"}, {"day": 140, "cat": "philosophy", "zh": "如果對方長期生病需要照顧，你怕自己有一天會累到怨恨嗎？那份怨恨會讓你覺得自己很壞嗎？", "ja": "相手が長く病気で介護が必要になったら、いつか疲れて恨んでしまうのが怖い？恨む自分を悪いと思う？"}, {"day": 141, "cat": "future", "zh": "戶頭裡要留幾個月的生活費，你才會覺得安心？", "ja": "口座に何か月分の生活費があれば安心できる？"}, {"day": 142, "cat": "play", "zh": "你對在親密時嘗試一點點支配與服從的遊戲有興趣嗎？界線會畫在哪裡？", "ja": "親密なとき、ちょっとだけ支配と服従みたいな遊びに興味ある？線引きはどこ？"}, {"day": 143, "cat": "past", "zh": "你第一次真正面對親人、朋友或寵物離開，是什麼時候？家人當時怎麼處理悲傷？", "ja": "家族や友達、ペットとの別れに初めて向き合ったのはいつ？家族はその悲しみをどう扱ってた？"}, {"day": 144, "cat": "philosophy", "zh": "臨終前回想我們，你最怕後悔的是「說了那句話」還是「沒說那句話」？", "ja": "最期に私たちのことを思い返すとき、一番後悔しそうなのは「あの一言を言ったこと」？「言わなかったこと」？"}, {"day": 145, "cat": "future", "zh": "如果一個人想積極投資、一個人只想定存，你覺得錢應該怎麼分配才不會吵架？", "ja": "一人は積極的に投資したい、もう一人は定期預金だけがいい場合、お金をどう分ければ喧嘩にならないと思う？"}, {"day": 146, "cat": "play", "zh": "如果我們一起去密室逃脫，你覺得誰會先嚇到抱住對方，誰會冷靜解謎？", "ja": "二人で脱出ゲームに行ったら、どっちが先に怖がって抱きつく？どっちが冷静に謎を解く？"}, {"day": 147, "cat": "past", "zh": "你第一次參加喪禮時，最困惑或最衝擊的是什麼？", "ja": "初めてお葬式に行ったとき、一番戸惑ったり衝撃を受けたりしたのは何？"}, {"day": 148, "cat": "philosophy", "zh": "如果死後真的能再見一面，你第一句想對對方說什麼？還是先抱緊再說？", "ja": "死んだ後本当にまた会えるとしたら、相手にまず何て言いたい？それとも先に抱きしめる？"}, {"day": 149, "cat": "future", "zh": "如果收入突然翻倍，你最想升級生活中的哪一部分？又有哪一部分，你故意不想升級？", "ja": "収入が急に倍になったら、生活のどこを一番アップグレードしたい？逆に、あえて変えたくないところは？"}, {"day": 150, "cat": "play", "zh": "你最享受對方身體的哪種觸感：體溫、肌膚、頭髮，還是呼吸靠近時的感覺？", "ja": "相手の体のどんな感触が一番好き？体温？肌？髪？息が近づく感じ？"}, {"day": 151, "cat": "past", "zh": "你長期離開家鄉生活時，初期最難熬的是哪個時刻？通常在一天的什麼時候最想家？", "ja": "故郷を離れて長く暮らし始めた頃、一番しんどかったのはどんな瞬間？一日のどの時間に一番帰りたくなった？"}, {"day": 152, "cat": "philosophy", "zh": "你的孤獨感最早是從什麼時候開始的？那時候發生了什麼？", "ja": "寂しさっていつ頃から感じるようになった？その頃何があった？"}, {"day": 153, "cat": "future", "zh": "將來每個月拿多少錢、多少時間照顧或支援父母，你覺得是合理上限？", "ja": "将来、親の支援に月いくら、どれくらいの時間までなら無理がないと思う？"}, {"day": 154, "cat": "play", "zh": "如果對方有一天只能用表情符號跟你溝通，你猜自己能猜對幾成？", "ja": "相手が一日絵文字だけで話したら、どれくらい当てられると思う？"}, {"day": 155, "cat": "past", "zh": "你被工作或學校拒絕時，最刺痛你的是哪一句話或哪個畫面？", "ja": "仕事や学校に落ちたとき、一番刺さった言葉や場面は何？"}, {"day": 156, "cat": "philosophy", "zh": "你怕依賴別人嗎？依賴和信任的差別在哪裡？", "ja": "人に頼るのが怖い？頼ることと信じることの違いは何？"}, {"day": 157, "cat": "future", "zh": "家人或朋友開口借錢，你的原則是什麼？多少金額以內可以借，超過就拒絕？", "ja": "家族や友達にお金を貸してほしいと言われたら、自分のルールは何？いくらまでなら貸せて、それ以上は断る？"}, {"day": 158, "cat": "play", "zh": "你曾經做過關於對方的春夢嗎？醒來後有沒有偷偷想實現其中一部分？", "ja": "相手が出てくるエッチな夢を見たことはある？起きたあと、その一部を実現したいってこっそり思った？"}, {"day": 159, "cat": "past", "zh": "你工作上犯過最嚴重的一次錯是什麼？當時你怎麼面對主管或同事？", "ja": "仕事で一番大きなミスをしたのは何？そのとき上司や同僚にどう向き合った？"}, {"day": 160, "cat": "philosophy", "zh": "你最討厭自己的哪一面？如果對方說那正是喜歡你的原因，你信嗎？", "ja": "自分のどんな面が一番嫌い？相手が「そこが好き」って言ったら、信じられる？"}, {"day": 161, "cat": "future", "zh": "如果突然繼承一筆不小的遺產，你會先跟對方商量怎麼用嗎？最想把它用在哪裡？", "ja": "急にまとまった遺産が入ったら、使い方をまず相手に相談する？一番何に使いたい？"}, {"day": 162, "cat": "play", "zh": "如果我們開直播一起煮飯，你覺得最可能發生的放送事故是什麼？", "ja": "二人で料理配信をしたら、一番起きそうな放送事故は何？"}, {"day": 163, "cat": "past", "zh": "你投入很久的一條路，後來放棄了嗎？你是怎麼承認它不適合你的？", "ja": "長く頑張ってきた道を諦めたことはある？自分に合わないって、どうやって認めた？"}, {"day": 164, "cat": "philosophy", "zh": "你有沒有覺得自己其實沒那麼好、只是大家還沒發現？對方發現了會怎樣？", "ja": "自分は大したことないのに、まだ誰にもバレてないって思うことある？相手にバレたらどうなると思う？"}, {"day": 165, "cat": "future", "zh": "如果發現對方瞞著你欠了一筆債，你第一個反應會是什麼？信任要怎麼重建？", "ja": "相手が黙って借金を抱えていたと分かったら、最初にどう感じる？信頼はどうやって立て直せると思う？"}, {"day": 166, "cat": "play", "zh": "親密時你更在意自己的快感、對方的反應，還是兩人同時投入的感覺？你怎麼判斷對方真的享受？", "ja": "親密なとき大事なのは、自分の気持ちよさ？相手の反応？二人とも没頭してる感じ？相手が本当に楽しんでるってどう分かる？"}, {"day": 167, "cat": "past", "zh": "你有沒有考過很多次都沒過的考試或證照？每次失敗後，你怎麼跟自己說話？", "ja": "何度受けても受からなかった試験や資格はある？落ちるたび、自分に何て言ってた？"}, {"day": 168, "cat": "philosophy", "zh": "對方的稱讚你真的信嗎，還是只覺得對方在哄你？為什麼？", "ja": "相手の褒め言葉、本当に信じられる？それともお世辞だと思っちゃう？どうして？"}, {"day": 169, "cat": "future", "zh": "你願意為了提早退休，現在過得節儉一點嗎？你心裡理想的退休年齡和每月生活費大概是多少？", "ja": "早く引退するために、今の暮らしを切り詰められる？理想の引退年齢と、老後の月々の生活費はどれくらい？"}, {"day": 170, "cat": "play", "zh": "如果對方突然學會瞬移，你覺得對方第一個會出現在哪裡嚇你？", "ja": "相手が瞬間移動できるようになったら、最初にどこに現れて驚かせると思う？"}, {"day": 171, "cat": "past", "zh": "你曾經借錢給別人拿不回來，或投資、買東西賠了一筆嗎？那次最讓你氣自己的是什麼？", "ja": "お金を貸して返ってこなかったり、投資や買い物で損したりしたことはある？そのとき自分に一番腹が立ったのは何？"}, {"day": 172, "cat": "philosophy", "zh": "你嫉妒過對方的成功或對方跟朋友在一起的快樂嗎？那種嫉妒你敢承認嗎？", "ja": "相手の成功や、相手が友達と楽しそうにしてることに嫉妬したことある？それ、認められる？"}, {"day": 173, "cat": "future", "zh": "想到老後的錢，你最焦慮的是什麼：醫療費、通膨、沒人照顧，還是怕拖累對方？", "ja": "老後のお金を考えると一番不安なのは何？医療費？物価上昇？面倒を見てくれる人がいないこと？相手に負担をかけること？"}, {"day": 174, "cat": "play", "zh": "洗澡時你喜歡一個人放空，還是希望對方偶爾一起洗、互相搓背聊天？", "ja": "お風呂は一人でぼーっとしたい？それともたまに相手と一緒に入って、背中を流し合ったり話したりしたい？"}, {"day": 175, "cat": "past", "zh": "你有沒有一段時間花錢失控，卻不敢讓任何人知道？後來怎麼收尾的？", "ja": "お金の使い方が止まらなくなって、誰にも言えなかった時期はある？どうやって立て直した？"}, {"day": 176, "cat": "philosophy", "zh": "哪些佔有行為讓你覺得被愛，哪些讓你喘不過氣？同一件事換個人做，感覺會變嗎？", "ja": "どんな独占的な行動だと愛されてると感じる？どんなだと息苦しい？する人が変われば感じ方も変わる？"}, {"day": 177, "cat": "future", "zh": "背三十年房貸，把自己綁在一個城市和一份工作上，這件事讓你安心還是窒息？", "ja": "35年の住宅ローンで、一つの街と仕事に縛られるのって、安心？それとも息苦しい？"}, {"day": 178, "cat": "play", "zh": "如果我們一起參加吃辣比賽，你會為了贏做到什麼程度，還是直接投降討饒？", "ja": "二人で激辛対決をしたら、勝つためにどこまでやる？それともすぐ降参して許しを乞う？"}, {"day": 179, "cat": "past", "zh": "你買過最後悔的一樣貴東西是什麼？你有沒有謊報價格或藏起來？", "ja": "買って一番後悔した高いものは何？値段を誤魔化したり、隠したりした？"}, {"day": 180, "cat": "philosophy", "zh": "你在關係裡最不能被剝奪的自由是什麼：獨自旅行、跟異性朋友來往，還是手機隱私？", "ja": "関係の中で一番奪われたくない自由は何？一人旅？異性の友達付き合い？スマホのプライバシー？"}, {"day": 181, "cat": "future", "zh": "未來的家裡，你最想要哪種空間：各自的書房、客房、健身角落，還是大廚房？為什麼？", "ja": "将来の家に一番ほしいスペースは何？それぞれの書斎？客間？運動スペース？大きなキッチン？どうして？"}, {"day": 182, "cat": "play", "zh": "你對自己的身材最沒自信的地方是什麼？對方怎麼說、怎麼做會讓你放鬆？", "ja": "自分の体で一番自信がないところはどこ？相手にどう言われたりされたりすると、ほっとする？"}, {"day": 183, "cat": "past", "zh": "你喝醉時做過最糗的事是什麼？隔天是誰告訴你的？", "ja": "酔っ払って一番やらかしたことは何？次の日、誰に教えてもらった？"}, {"day": 184, "cat": "philosophy", "zh": "「永遠」這個詞讓你安心還是害怕？承諾到哪一步，你會開始想逃？", "ja": "「永遠」って言葉、安心する？それとも怖い？約束がどこまで進むと逃げたくなる？"}, {"day": 185, "cat": "future", "zh": "如果分房睡能睡得更好，你接受嗎？還是覺得再怎麼樣也要睡同一張床？", "ja": "別々の部屋で寝た方がよく眠れるなら、それでもいい？それとも何があっても同じベッドがいい？"}, {"day": 186, "cat": "play", "zh": "如果對方變成小孩子一天，你會帶對方去哪裡玩、買什麼哄對方？", "ja": "相手が一日だけ子どもになったら、どこへ連れて行って、何を買ってあやす？"}, {"day": 187, "cat": "past", "zh": "你傳錯訊息給不該看的人時，傳了什麼？後來怎麼圓回來？", "ja": "送っちゃいけない人にメッセージを誤送信したとき、何を送った？どうやってごまかした？"}, {"day": 188, "cat": "philosophy", "zh": "如果離開對對方比較好，你做得到放手嗎？放手算是愛，還是放棄？", "ja": "離れる方が相手のためになるなら、手放せる？手放すのは愛？それとも諦め？"}, {"day": 189, "cat": "future", "zh": "你能接受跟公婆或岳父母同住嗎？什麼條件下可以，住多久是上限？", "ja": "相手の親と同居できる？どんな条件なら大丈夫で、どれくらいまでが限界？"}, {"day": 190, "cat": "play", "zh": "你覺得親密頻率一週幾次最理想？如果兩人想要的次數不同，你希望怎麼協調？", "ja": "親密な頻度は週に何回くらいが理想？二人の希望が違ったら、どう調整したい？"}, {"day": 191, "cat": "past", "zh": "你在大庭廣眾下跌倒或撞到東西時，第一反應是裝沒事、笑出來，還是立刻逃走？", "ja": "人前で転んだりぶつかったりしたとき、平気なふりをする？笑う？それともすぐ逃げる？"}, {"day": 192, "cat": "philosophy", "zh": "如果不快樂但還愛，你會留多久？忠誠和自我犧牲的界線在哪？", "ja": "幸せじゃないけどまだ愛してたら、どれくらい留まる？忠誠と自己犠牲の境目はどこ？"}, {"day": 193, "cat": "future", "zh": "如果父母生病需要照顧，你傾向接來同住、請看護、輪流照顧，還是送去機構？為什麼？", "ja": "親が病気で介護が必要になったら、一緒に住む？介護の人を頼む？交代で見る？施設に入れる？どうして？"}, {"day": 194, "cat": "play", "zh": "如果我們被迫交換最愛的食物一輩子，你會多痛苦？對方又會多得意？", "ja": "お互いの一番好きな食べ物を一生交換しなきゃいけなかったら、どれくらい辛い？相手はどれくらい得意げになると思う？"}, {"day": 195, "cat": "past", "zh": "你有沒有穿反衣服、拉鍊沒拉，或鞋子穿錯就出門的經驗？誰提醒你的？", "ja": "服を裏返しに着たり、チャックが開いてたり、靴を間違えて出かけたことはある？誰が教えてくれた？"}, {"day": 196, "cat": "philosophy", "zh": "為了保護家人，你願意說多大的謊？謊言的代價最後由誰付？", "ja": "家族を守るためなら、どれくらい大きな嘘までつける？嘘の代償は最後誰が払う？"}, {"day": 197, "cat": "future", "zh": "如果被迫搬去火星殖民，除了對方，你只能再帶三樣東西，你帶什麼？", "ja": "火星に移住しなきゃいけなくなったら、相手のほかに三つだけ持っていけるとして、何を持っていく？"}, {"day": 198, "cat": "play", "zh": "你喜歡親吻是輕輕碰一下、慢慢深吻，還是帶點咬的感覺？什麼時候哪一種最對味？", "ja": "キスは軽く触れる感じ？ゆっくり深い感じ？ちょっと噛む感じ？どんなときにどれが一番いい？"}, {"day": 199, "cat": "past", "zh": "你叫錯老師、主管或重要的人的名字時，現場有多安靜？", "ja": "先生や上司、大事な人の名前を間違えたとき、その場はどれくらい静かになった？"}, {"day": 200, "cat": "philosophy", "zh": "你更容易被「罪惡感」還是「羞恥感」打倒？兩者對你有什麼不同？", "ja": "打ちのめされやすいのは「罪悪感」？「恥ずかしさ」？自分にとって二つはどう違う？"}, {"day": 201, "cat": "future", "zh": "朋友或家人來家裡過夜，你能接受的頻率和天數上限是多少？", "ja": "友達や家族が家に泊まりに来るのは、どのくらいの頻度と何泊までなら平気？"}, {"day": 202, "cat": "play", "zh": "如果對方能讓你許一個惡作劇願望，你想整誰、怎麼整才不會過火？", "ja": "相手にイタズラの願いを一つ叶えてもらえるなら、誰をどうからかいたい？やりすぎにならない範囲で。"}, {"day": 203, "cat": "past", "zh": "你在很安靜的場合肚子大叫，或放了屁時，怎麼假裝不是你？", "ja": "静かな場所でお腹が鳴ったり、おならが出たりしたとき、どうやって自分のじゃないふりをした？"}, {"day": 204, "cat": "philosophy", "zh": "如果對方不喜歡你的髮型、身材或穿著，你會改嗎？身體的決定權到哪裡為止是自己的？", "ja": "相手が髪型や体型、服装を気に入らなかったら、変える？体の決定権はどこまで自分のもの？"}, {"day": 205, "cat": "future", "zh": "如果兩個人的整潔標準差很多，你覺得應該遷就比較愛乾淨的人，還是各管各的區域？", "ja": "綺麗好きの度合いが全然違ったら、綺麗好きな方に合わせるべき？それとも自分のエリアだけ管理すればいい？"}, {"day": 206, "cat": "play", "zh": "臥室怎麼佈置會讓你更有親密的興致？燈光、氣味、整潔，哪個最關鍵？", "ja": "寝室がどうなってると親密な気分になりやすい？明かり、香り、片付いてること、どれが一番大事？"}, {"day": 207, "cat": "past", "zh": "你最狼狽的一次找廁所經驗是什麼？現在想起來還會緊張嗎？", "ja": "一番焦ったトイレ探しの経験は何？今思い出してもドキドキする？"}, {"day": 208, "cat": "philosophy", "zh": "照鏡子發現自己老了的時候，你第一個念頭是什麼？你怕對方也這樣看你嗎？", "ja": "鏡を見て年取ったなって思ったとき、まず何を考える？相手もそう見てるかもって怖い？"}, {"day": 209, "cat": "future", "zh": "你想要孩子嗎？這個答案比較像真心渴望、順其自然，還是怕錯過？", "ja": "子どもがほしい？その気持ちは、本当に望んでる？自然に任せたい？それとも逃すのが怖い？"}, {"day": 210, "cat": "play", "zh": "如果對方睡覺時搶被子，你會用什麼戰術反擊？畫個作戰計畫。", "ja": "相手が寝てる間に布団を奪ったら、どう反撃する？作戦を立ててみて。"}, {"day": 211, "cat": "past", "zh": "你熱情跟陌生人打招呼，卻發現認錯人時，後來怎麼收場？", "ja": "知らない人に元気よく挨拶して、人違いだと気づいたとき、どうやって切り抜けた？"}, {"day": 212, "cat": "philosophy", "zh": "如果我們的慾望強弱不一樣，誰該配合誰？配合到什麼程度會變成委屈？", "ja": "二人の欲望の強さが違ったら、どっちが合わせるべき？どこまで合わせると我慢になる？"}, {"day": 213, "cat": "future", "zh": "在有孩子之前，你覺得哪些條件一定要先準備好：錢、住處、心理狀態，還是關係穩定？", "ja": "子どもを持つ前に、絶対に整えておきたい条件は何？お金？住まい？心の準備？関係の安定？"}, {"day": 214, "cat": "play", "zh": "當你沒有興致但對方想要時，你希望怎麼拒絕才不傷人？你又希望對方怎麼接受？", "ja": "その気じゃないのに相手が求めてきたら、傷つけずにどう断りたい？相手にはどう受け止めてほしい？"}, {"day": 215, "cat": "past", "zh": "你上台唱歌、報告或表演時腦袋一片空白過嗎？台下的人有什麼反應？", "ja": "人前で歌ったり発表したりしたとき、頭が真っ白になったことはある？見てる人はどんな反応だった？"}, {"day": 216, "cat": "philosophy", "zh": "親密時被對方拒絕，你心裡第一個聲音是什麼？你希望對方怎麼拒絕才不傷人？", "ja": "近づいたときに相手に断られたら、心の中でまず何て思う？どう断られたら傷つかない？"}, {"day": 217, "cat": "future", "zh": "如果真的有孩子，你想要幾個？年齡差距多少最理想？", "ja": "本当に子どもを持つなら、何人ほしい？年齢差はどれくらいが理想？"}, {"day": 218, "cat": "play", "zh": "如果我們一起去鬼屋，你會走前面保護對方，還是躲在對方後面推對方先走？", "ja": "二人でお化け屋敷に行くなら、前に立って相手を守る？後ろに隠れて相手を先に行かせる？"}, {"day": 219, "cat": "past", "zh": "你告白被拒，或誤會那個人也喜歡你時，最尷尬的是哪一刻？", "ja": "告白して振られたり、その人も好きだと勘違いしたりしたとき、一番気まずかったのはどの瞬間？"}, {"day": 220, "cat": "philosophy", "zh": "你想要的到底是性，還是被抱著、被需要的感覺？兩者分得開嗎？", "ja": "本当に欲しいのはセックス？それとも抱きしめられること、必要とされる感じ？二つは分けられる？"}, {"day": 221, "cat": "future", "zh": "如果一直懷不上，你願意嘗試治療到什麼程度？會考慮領養嗎？什麼時候決定放下？", "ja": "なかなか妊娠しなかったら、治療はどこまで試したい？養子縁組は考える？いつ諦める決断をすると思う？"}, {"day": 222, "cat": "play", "zh": "你最喜歡對方主動邀請親密的方式是什麼：直接說、傳訊息暗示，還是用行動靠近？", "ja": "相手に親密な時間を誘われるなら、どんな誘い方が一番好き？はっきり言う？メッセージでほのめかす？行動で近づく？"}, {"day": 223, "cat": "past", "zh": "你的初戀最吸引你的是什麼？現在回頭看，你還理解當時的自己嗎？", "ja": "初恋の相手のどこに一番惹かれた？今振り返って、その頃の自分の気持ちは分かる？"}, {"day": 224, "cat": "philosophy", "zh": "如果我們能一起永生，但永遠停在現在的年紀，你要嗎？第一百年會不會吵到沒話說？", "ja": "今の年齢のまま二人で永遠に生きられるとしたら、どうする？100年目には話すことがなくなって喧嘩すると思う？"}, {"day": 225, "cat": "future", "zh": "教養孩子時，你最堅持的原則是什麼？管教、螢幕時間、學業壓力，你的底線在哪裡？", "ja": "子育てで一番譲れない原則は何？しつけ、スマホや画面の時間、勉強のプレッシャーについて、自分のラインはどこ？"}, {"day": 226, "cat": "play", "zh": "如果對方突然變成億萬富翁，你第一件想逼對方買的無用奢侈品是什麼？", "ja": "相手が急に大金持ちになったら、真っ先に買わせたい無駄な贅沢品は何？"}, {"day": 227, "cat": "past", "zh": "過去一段感情結束時，你現在能承認自己做得不好的部分是什麼？", "ja": "昔の恋愛が終わったときのことで、今なら自分の悪かったところだと言えるのは何？"}, {"day": 228, "cat": "philosophy", "zh": "如果下輩子我們都變成動物，你想當什麼、對方當什麼？還認得出彼此嗎？", "ja": "来世二人とも動物になったら、自分は何になりたい？相手は何？お互い見つけられると思う？"}, {"day": 229, "cat": "future", "zh": "你最希望孩子從我們身上學到什麼？又最不希望孩子複製我們的哪一點？", "ja": "子どもに私たちから一番学んでほしいことは何？逆に、真似してほしくないところは？"}, {"day": 230, "cat": "play", "zh": "你對一起看成人影片或情色小說來助興有什麼想法？會好奇、害羞，還是完全沒興趣？", "ja": "二人で大人の動画やエッチな小説を見て盛り上がるの、どう思う？好奇心ある？恥ずかしい？全然興味ない？"}, {"day": 231, "cat": "past", "zh": "你在過去的感情裡，有沒有一再重複的模式？例如太快投入、太怕衝突，或總是先推開人。", "ja": "昔の恋愛で繰り返してたパターンはある？すぐのめり込むとか、喧嘩を避けすぎるとか、先に相手を突き放すとか。"}, {"day": 232, "cat": "philosophy", "zh": "如果有個按鈕能讓對方暫停十分鐘、什麼都聽不見，你什麼時候最想按？按完你會對空氣說什麼？", "ja": "相手を10分だけ止めて、何も聞こえなくできるボタンがあったら、いつ一番押したい？押したら空に向かって何を言う？"}, {"day": 233, "cat": "future", "zh": "有了孩子之後，如果必須有一個人減少工作，你覺得應該怎麼決定才公平？", "ja": "子どもができて、どちらかが仕事を減らさなきゃいけなくなったら、どう決めるのが公平だと思う？"}, {"day": 234, "cat": "play", "zh": "如果我們一起參加才藝表演，你想表演什麼雙人節目保證全場笑翻？", "ja": "二人で芸を披露するなら、全員を笑わせるどんな出し物にする？"}, {"day": 235, "cat": "past", "zh": "你嫉妒最強烈的一次是為了什麼？那種不安，其實跟更早的經驗有關嗎？", "ja": "一番強く嫉妬したのは何がきっかけ？その不安は、もっと昔の経験と関係してると思う？"}, {"day": 236, "cat": "philosophy", "zh": "如果愛能用數字顯示、每天掛在頭上，你敢看對方的數字嗎？數字變低你會怎麼做？", "ja": "愛が数字で頭の上に表示されたら、相手の数字を見る勇気ある？数字が下がったらどうする？"}, {"day": 237, "cat": "future", "zh": "想到孩子可能不健康或需要特別照顧，你最怕的是什麼？你會怎麼提前準備心態？", "ja": "子どもが健康じゃなかったり、特別なケアが必要だったりしたら、一番怖いのは何？心の準備はどうしたい？"}, {"day": 238, "cat": "play", "zh": "你覺得自己最性感的時刻是什麼時候：剛運動完、洗完澡，還是穿上某件衣服的時候？", "ja": "自分が一番セクシーだと思うのはどんなとき？運動の後？お風呂上がり？特定の服を着たとき？"}, {"day": 239, "cat": "past", "zh": "你曾經偷看喜歡的人的手機，或忍不住一直查他的行蹤嗎？事後你怎麼看那樣的自己？", "ja": "好きな人のスマホをこっそり見たり、行動をずっと確認したりしたことはある？後で、そんな自分をどう思った？"}, {"day": 240, "cat": "philosophy", "zh": "你覺得自己最核心的認同是什麼：家人、故鄉、語言，還是某段經歷？對方懂那一部分嗎？", "ja": "自分の核になってるものは何だと思う？家族？故郷？言葉？それともある経験？相手はその部分を分かってくれてる？"}, {"day": 241, "cat": "future", "zh": "如果最後決定不要孩子，你想把人生過成什麼樣子，才會覺得一樣充實？", "ja": "最終的に子どもを持たないと決めたら、どんな人生にすれば同じくらい充実したと思える？"}, {"day": 242, "cat": "play", "zh": "如果我們一起被困在打烊後的超市，你會先偷吃什麼、再玩什麼？", "ja": "閉店後のスーパーに二人で閉じ込められたら、まず何をつまみ食いして、そのあと何して遊ぶ？"}, {"day": 243, "cat": "past", "zh": "你在過去的感情裡說過最傷人的一句話是什麼？如果能重來，你會怎麼說？", "ja": "昔の恋愛で言った一番傷つける言葉は何？やり直せるなら、どう言い直す？"}, {"day": 244, "cat": "philosophy", "zh": "你在不同人面前是不同版本的自己嗎？哪一個版本最接近真實的你？", "ja": "相手が変わると自分のバージョンも変わる？どのバージョンが一番本当の自分に近い？"}, {"day": 245, "cat": "future", "zh": "如果孩子在兩種語言和文化之間長大，你希望怎麼安排，讓孩子不覺得自己哪邊都不屬於？", "ja": "子どもが二つの言語と文化の間で育つとしたら、どっちにも属せないと感じないように、どうしたい？"}, {"day": 246, "cat": "play", "zh": "你喜歡親密時慢慢探索對方身體，還是直奔你最喜歡的部位？探索時最想發現什麼？", "ja": "親密なとき、相手の体をゆっくり探るのが好き？それとも一番好きなところにすぐ行く？探るとき何を見つけたい？"}, {"day": 247, "cat": "past", "zh": "你有沒有明知道不對，卻在一段感情或友情裡待太久？是什麼把你留住的？", "ja": "合わないと分かってたのに、恋愛や友情を長く続けてしまったことはある？何が引き止めてた？"}, {"day": 248, "cat": "philosophy", "zh": "你現在跟對方吵架的方式，有多少是小時候從家裡學來的？你想改掉哪個？", "ja": "相手との喧嘩の仕方、子どもの頃家で覚えたものがどれくらいある？直したいのはどれ？"}, {"day": 249, "cat": "future", "zh": "有了孩子之後，你希望長輩參與到什麼程度？哪些事絕對不能讓長輩插手？", "ja": "子どもができたら、祖父母にはどこまで関わってほしい？絶対に口出ししてほしくないことは何？"}, {"day": 250, "cat": "play", "zh": "如果對方有一天說話只能押韻，你覺得對方能撐幾句？", "ja": "相手が一日韻を踏んでしか話せなかったら、何文くらい持つと思う？"}, {"day": 251, "cat": "past", "zh": "你曾經沒有好好道別就離開一個人嗎？那份愧疚現在還在嗎？", "ja": "ちゃんと別れを言わずに離れた人はいる？その罪悪感は今も残ってる？"}, {"day": 252, "cat": "philosophy", "zh": "如果心裡那個小孩能開口，他最想拜託對方做什麼？", "ja": "心の中の子どもが話せるとしたら、相手に一番お願いしたいことは何？"}, {"day": 253, "cat": "future", "zh": "如果寵物生重病、醫療費很高，你願意花到什麼程度？什麼時候會決定放手讓牠走？", "ja": "ペットが重い病気になって治療費が高くなったら、どこまで払える？いつ見送る決断をすると思う？"}, {"day": 254, "cat": "play", "zh": "你有沒有哪種親密習慣是以前覺得害羞、現在卻很享受的？是什麼讓你改變？", "ja": "昔は恥ずかしかったのに、今は楽しめる親密な習慣はある？何がきっかけで変わった？"}, {"day": 255, "cat": "past", "zh": "你被突然斷聯或冷處理過嗎？那之後你等待回覆時，變得有什麼不一樣？", "ja": "急に連絡が途絶えたり、冷たくされたりしたことはある？それから返信を待つとき、何か変わった？"}, {"day": 256, "cat": "philosophy", "zh": "你生氣的時候，底下通常藏著什麼：害怕、委屈，還是覺得不被愛？", "ja": "怒ってるとき、その下には大体何が隠れてる？怖さ？悔しさ？愛されてない感じ？"}, {"day": 257, "cat": "future", "zh": "變老之後，你最擔心外貌、體力或吸引力改變的哪一部分？你希望對方怎麼看待這樣的你？", "ja": "年を取って、外見、体力、魅力の変化で一番心配なのは何？そんな自分を相手にどう見てほしい？"}, {"day": 258, "cat": "play", "zh": "如果對方突然變成你的老闆一天，你最怕對方下什麼命令？", "ja": "相手が一日だけ上司になったら、どんな命令が一番怖い？"}, {"day": 259, "cat": "past", "zh": "你第一次接吻前最緊張什麼？實際發生時，有沒有什麼好笑或尷尬的小插曲？", "ja": "初めてのキスの前、一番緊張したのは何？実際は、笑えるような気まずい出来事はあった？"}, {"day": 260, "cat": "philosophy", "zh": "在對方面前哭，你覺得是脆弱還是信任？哭完之後你通常想被抱，還是想一個人靜一靜？", "ja": "相手の前で泣くのは、弱さ？それとも信頼？泣いた後は抱きしめられたい？一人で落ち着きたい？"}, {"day": 261, "cat": "future", "zh": "如果對方長期生病，你覺得自己能照顧到什麼程度？什麼時候找外援，不算是不愛了？", "ja": "相手が長く病気になったら、自分はどこまで介護できると思う？いつ外部の助けを頼んでも、愛情不足にはならないと思う？"}, {"day": 262, "cat": "play", "zh": "你覺得對方哪種聲音最讓你心動：笑聲、喘息聲，還是低聲說話的時候？", "ja": "相手のどんな声に一番ドキッとする？笑い声？息づかい？低い声で話すとき？"}, {"day": 263, "cat": "past", "zh": "在親密關係裡，你曾經最怕對方發現你哪一面？為什麼那一面讓你覺得不值得被愛？", "ja": "恋愛の中で、相手に知られるのが一番怖かった自分の面は何？どうしてその面があると愛されない気がした？"}, {"day": 264, "cat": "philosophy", "zh": "你最怕把脆弱交給對方之後，有一天在吵架時被拿來當武器嗎？發生過類似的事嗎？", "ja": "弱さを見せた後、喧嘩のときにそれを武器にされるのが一番怖い？似たようなこと、あった？"}, {"day": 265, "cat": "future", "zh": "如果有一天對方失智、忘了我們是誰，你想每天做什麼，讓對方還是覺得安心？", "ja": "いつか相手が認知症になって私たちのことを忘れたら、毎日何をして安心させてあげたい？"}, {"day": 266, "cat": "play", "zh": "如果我們互換笑點一天，你覺得誰會先被對方的笑話冷到？", "ja": "一日だけ笑いのツボを交換したら、どっちが先に相手の冗談で凍りつくと思う？"}, {"day": 267, "cat": "past", "zh": "你原諒過一個人，卻發現關係再也回不去了嗎？你是怎麼接受的？", "ja": "誰かを許したのに、関係はもう元に戻らなかったことはある？どうやって受け入れた？"}, {"day": 268, "cat": "philosophy", "zh": "你表達愛的方式和對方接收愛的方式不一樣時，誰該先調整？還是兩個人都要學對方的語言？", "ja": "愛の伝え方と相手の受け取り方がずれてるとき、先に合わせるべきなのはどっち？それともお互い相手の言葉を覚えるべき？"}, {"day": 269, "cat": "future", "zh": "你比較怕自己先走，還是對方先走？留下來的那個人，你希望對方怎麼重新過日子？", "ja": "自分が先に逝く方が怖い？相手が先の方が怖い？残された方には、どうやって生活を立て直してほしい？"}, {"day": 270, "cat": "play", "zh": "你希望對方更了解你的哪個性癖好或偏好？平常不好意思開口的是什麼？", "ja": "相手にもっと知ってほしい自分の性的な好みやこだわりはある？普段言いにくいのは何？"}, {"day": 271, "cat": "past", "zh": "你最難原諒自己的一次失敗是什麼？你花了多久，才不再一直責備自己？", "ja": "自分を一番許せなかった失敗は何？自分を責めるのをやめるまで、どれくらいかかった？"}, {"day": 272, "cat": "philosophy", "zh": "我們之間的沉默，什麼時候是舒服的親密，什麼時候是逃避？", "ja": "二人の間の沈黙、どんなときは心地いい近さで、どんなときは逃げだと思う？"}, {"day": 273, "cat": "future", "zh": "如果我們能一起活得很久、久到有點無聊，你想每隔一百年換一種什麼身分重新開始？", "ja": "二人でうんざりするほど長生きできたら、100年ごとにどんな新しい生き方をしてみたい？"}, {"day": 274, "cat": "play", "zh": "如果對方能暫停時間一小時，你覺得對方會拿來做什麼壞事？", "ja": "相手が時間を1時間止められたら、何か悪いことに使うと思う？"}, {"day": 275, "cat": "past", "zh": "你跟家人吵架時說過哪句話，事後一直後悔？後來有機會補救嗎？", "ja": "家族と喧嘩したときに言って、後でずっと後悔した言葉はある？後から取り返せた？"}, {"day": 276, "cat": "philosophy", "zh": "吵架後你需要多久的距離才能好好說話？那段距離裡你最怕對方怎麼想？", "ja": "喧嘩の後、ちゃんと話せるようになるまでどれくらい距離が必要？その間、相手にどう思われるのが一番怖い？"}, {"day": 277, "cat": "future", "zh": "你希望自己的告別式是什麼樣子？有哪些傳統儀式是你絕對不想要的？", "ja": "自分のお葬式はどんな感じがいい？絶対にやってほしくない伝統的な儀式はある？"}, {"day": 278, "cat": "play", "zh": "你喜歡親密時被對方緊緊抱著、感受到重量的感覺，還是留一點空間自由活動？", "ja": "親密なとき、相手にぎゅっと抱かれて重みを感じるのが好き？それとも少し空間があって自由に動ける方が好き？"}, {"day": 279, "cat": "past", "zh": "你有沒有來不及見最後一面，或來不及打一通電話的人？那份遺憾改變了你什麼？", "ja": "最後に会えなかったり、電話できなかったりした人はいる？その後悔はあなたをどう変えた？"}, {"day": 280, "cat": "philosophy", "zh": "如果對方道歉了卻一再犯同樣的錯，你還相信那句對不起嗎？原諒有次數上限嗎？", "ja": "謝っても同じことを繰り返したら、その「ごめん」をまだ信じられる？許す回数に上限はある？"}, {"day": 281, "cat": "future", "zh": "遺囑、財產和數位帳號，你覺得應該多早跟對方交代清楚？", "ja": "遺言、財産、デジタルアカウントのこと、どれくらい早い段階で相手に伝えておくべきだと思う？"}, {"day": 282, "cat": "play", "zh": "如果我們一起參加運動會雙人項目，你最想報哪項、最怕哪項出糗？", "ja": "二人で運動会のペア競技に出るなら、何に出たい？何で失敗するのが一番怖い？"}, {"day": 283, "cat": "past", "zh": "你曾經為了討好別人，答應一件其實很委屈自己的事嗎？代價是什麼？", "ja": "人に好かれたくて、本当は辛いことを引き受けたことはある？その代償は何だった？"}, {"day": 284, "cat": "philosophy", "zh": "被傷害時你會想報復嗎？報復完真的會比較好過，還是更空虛？", "ja": "傷つけられたとき、仕返ししたくなる？仕返ししたら本当にすっきりする？それとももっと空しくなる？"}, {"day": 285, "cat": "future", "zh": "你對住進養老院或照護機構的看法是什麼？什麼情況下，你會覺得那是比較好的選擇？", "ja": "老人ホームや介護施設に入ることについてどう思う？どんな状況なら、その方がいい選択だと思う？"}, {"day": 286, "cat": "play", "zh": "你對裸睡的感覺是什麼？和對方一起睡時，穿多少你最自在、最有感覺？", "ja": "裸で寝るの、どう思う？相手と寝るとき、どれくらい着てると一番落ち着いて、その気にもなる？"}, {"day": 287, "cat": "past", "zh": "你因為害怕而推掉過什麼機會？現在看，那份害怕保護了你，還是限制了你？", "ja": "怖くて断ったチャンスはある？今思うと、その怖さは守ってくれた？それとも足かせだった？"}, {"day": 288, "cat": "philosophy", "zh": "你最羨慕別人擁有的、自己沒有的是什麼？那份羨慕在提醒你真正想要什麼？", "ja": "人が持ってて自分にないもので、一番羨ましいのは何？その羨ましさは、本当に欲しいものを教えてくれてる？"}, {"day": 289, "cat": "future", "zh": "如果有一天你無法表達意願，延命治療的界線，你希望對方替你怎麼決定？", "ja": "いつか自分の意思を伝えられなくなったら、延命治療のラインを相手にどう決めてほしい？"}, {"day": 290, "cat": "play", "zh": "如果對方突然長出翅膀，你會要求對方載你去哪裡、又最怕對方半路放手嗎？", "ja": "相手に急に翼が生えたら、どこへ連れて行ってほしい？途中で手を離されるのが怖い？"}, {"day": 291, "cat": "past", "zh": "你曾經為了面子硬撐過什麼？身體或心情付出了什麼代價？", "ja": "見栄を張って無理したことはある？体や気持ちにどんな代償があった？"}, {"day": 292, "cat": "philosophy", "zh": "看到別人的伴侶好像更體貼、更浪漫，你會拿來跟我們比嗎？比完之後呢？", "ja": "他人のパートナーがもっと優しくてロマンチックに見えたとき、私たちと比べちゃう？比べた後どうなる？"}, {"day": 293, "cat": "future", "zh": "老了之後，你想怎麼維持朋友和社交圈，不讓生活只剩下兩個人？", "ja": "年を取ってから、生活が二人だけにならないように、友達や人付き合いをどう保ちたい？"}, {"day": 294, "cat": "play", "zh": "你曾經在不該想的時候突然對對方有慾望嗎？當時是什麼觸發的？", "ja": "想像しちゃいけない場面で、急に相手が欲しくなったことはある？きっかけは何だった？"}, {"day": 295, "cat": "past", "zh": "別人稱讚你的成就時，你卻覺得心虛或空虛過嗎？那種感覺通常什麼時候最強？", "ja": "成果を褒められても、後ろめたさや空しさを感じたことはある？その感覚はどんなとき一番強くなる？"}, {"day": 296, "cat": "philosophy", "zh": "經歷過親近的人離開之後，你愛人的方式有變嗎？變得更珍惜，還是更不敢投入？", "ja": "身近な人を亡くした後、愛し方は変わった？もっと大事にするようになった？それとも怖くて踏み込めなくなった？"}, {"day": 297, "cat": "future", "zh": "老後你想住在哪種地方：哪個國家、什麼氣候、醫療和語言方不方便，怎麼排序？", "ja": "老後はどんな場所に住みたい？国、気候、医療や言葉の便利さ、優先順位はどうなる？"}, {"day": 298, "cat": "play", "zh": "如果我們一起寫一首很爛的情歌，你負責寫詞還是唱？你會塞什麼搞笑歌詞？", "ja": "二人で下手なラブソングを作るなら、歌詞担当？歌担当？どんな笑える歌詞を入れる？"}, {"day": 299, "cat": "past", "zh": "現在看到同齡人的進度，哪一方面最容易讓你焦慮？通常被什麼畫面觸發？", "ja": "今、同年代の人の進み具合を見て一番焦るのはどの面？どんな場面で火がつくことが多い？"}, {"day": 300, "cat": "philosophy", "zh": "你會不會還沒失去，就先開始害怕失去對方？那種預先的悲傷影響你現在的快樂嗎？", "ja": "まだ失ってないのに、相手を失うことを先に怖がることある？その先取りの悲しみ、今の幸せに影響してる？"}, {"day": 301, "cat": "future", "zh": "為了預防未來的健康問題，你願意在健檢、保險和運動上花多少錢和時間？", "ja": "将来の健康問題を防ぐために、健康診断、保険、運動にどれくらいお金と時間を使える？"}, {"day": 302, "cat": "play", "zh": "年紀漸長後，你希望我們的親密生活怎麼變化？什麼絕對不想失去？", "ja": "年を取っていくにつれて、私たちの親密な生活はどう変わってほしい？絶対失いたくないものは何？"}, {"day": 303, "cat": "past", "zh": "你現在工作上最大的壓力是什麼？哪一部分你最不想讓家人或對方擔心？", "ja": "今の仕事で一番のプレッシャーは何？家族や相手に一番心配をかけたくない部分はどこ？"}, {"day": 304, "cat": "philosophy", "zh": "我們一起經歷的痛苦，會讓感情更深，還是只是在消耗？怎麼分辨？", "ja": "一緒に経験した苦しみは、関係を深くする？それともただ消耗させるだけ？どう見分ける？"}, {"day": 305, "cat": "future", "zh": "隨著年紀增長，如果兩個人的親密需求差很多，你希望怎麼談，才不會傷感情？", "ja": "年を重ねて、二人の親密さへの欲求に差が出てきたら、傷つけ合わずにどう話し合いたい？"}, {"day": 306, "cat": "play", "zh": "如果對方變成你的影子一天，你會故意做什麼動作讓對方跟著出糗？", "ja": "相手が一日だけ影になったら、わざとどんな動きをして相手に失敗させる？"}, {"day": 307, "cat": "past", "zh": "你現在對錢最不安的是什麼？是收入、存款、家人的需要，還是怕拖累對方？", "ja": "今お金で一番不安なのは何？収入？貯金？家族のこと？それとも相手に負担をかけること？"}, {"day": 308, "cat": "philosophy", "zh": "愛人和被愛，哪一個讓你更快樂，哪一個讓你更害怕？為什麼？", "ja": "愛することと愛されること、どっちが幸せで、どっちが怖い？どうして？"}, {"day": 309, "cat": "future", "zh": "為了讓彼此多年後還是有吸引力，你願意在外表、新鮮感和相處方式上做哪些努力？", "ja": "何年経ってもお互いに魅力を感じ続けるために、外見、新鮮さ、付き合い方でどんな努力をしたい？"}, {"day": 310, "cat": "play", "zh": "你喜歡對方在親密前先洗澡刷牙，還是喜歡對方原本的體味和氣息？", "ja": "親密になる前、相手にはお風呂と歯磨きをしてほしい？それとも相手本来の体の匂いや雰囲気が好き？"}, {"day": 311, "cat": "past", "zh": "你現在最擔心爸媽的哪個健康或生活問題？有什麼話你一直不敢跟他們談？", "ja": "今、親の健康や暮らしで一番心配なのは何？ずっと切り出せていない話はある？"}, {"day": 312, "cat": "philosophy", "zh": "如果我們早十年或晚十年相遇，你覺得還會愛上對方嗎？時機在愛裡占多重？", "ja": "10年早く、または10年遅く出会ってたら、それでも相手を好きになってたと思う？タイミングは愛の中でどれくらい大事？"}, {"day": 313, "cat": "future", "zh": "如果對方的宗教、政治或價值觀突然大轉彎，你還走得下去嗎？界線在哪裡？", "ja": "相手の宗教、政治、価値観が急に大きく変わったら、まだ一緒にいられる？境界線はどこ？"}, {"day": 314, "cat": "play", "zh": "如果我們一起去夜市擺攤，你想賣什麼奇怪商品、誰負責叫賣？", "ja": "二人で夜市に出店するなら、どんな変な商品を売りたい？どっちが呼び込み担当？"}, {"day": 315, "cat": "past", "zh": "你最近發現自己哪個變老的跡象，最難接受？它讓你想到什麼？", "ja": "最近気づいた自分の老いのサインで、一番受け入れにくいのは何？それを見て何を考えた？"}, {"day": 316, "cat": "philosophy", "zh": "你被對方吸引的第一下，是身體、氣質，還是某種說不出的熟悉感？現在吸引你的還是同一個東西嗎？", "ja": "相手に最初惹かれたのは、体？雰囲気？それとも言葉にできない懐かしさ？今惹かれてるのも同じもの？"}, {"day": 317, "cat": "future", "zh": "如果對方突然想過完全不同的人生，例如出家、長年旅行或改變要不要孩子的決定，你會怎麼回應？", "ja": "相手が急に全然違う人生を送りたくなったら、例えば出家、長年の旅、子どもを持つかどうかの変更とか、どう対応する？"}, {"day": 318, "cat": "play", "zh": "你有沒有想和對方一起嘗試的角色扮演情境？會想演什麼關係、什麼場景？", "ja": "相手とやってみたいロールプレイはある？どんな関係や場面を演じてみたい？"}, {"day": 319, "cat": "past", "zh": "你現在最逃避面對的健康習慣或檢查是什麼？逃避背後其實在怕什麼？", "ja": "今一番避けている健康習慣や検査は何？避けている裏で、本当は何が怖い？"}, {"day": 320, "cat": "philosophy", "zh": "愛著對方的同時對別人心動過嗎？心動本身算背叛，還是行動才算？", "ja": "相手を愛しながら、他の人にドキッとしたことある？ドキッとすること自体が裏切り？行動して初めて裏切り？"}, {"day": 321, "cat": "future", "zh": "如果對方有一個你不喜歡、甚至害怕的夢想，你還會支持嗎？支持到什麼程度？", "ja": "相手に、自分は好きじゃない、むしろ怖い夢があったら、それでも応援できる？どこまで？"}, {"day": 322, "cat": "play", "zh": "如果對方能聽見你心跳的聲音，你覺得什麼時候心跳聲會出賣你？", "ja": "相手に心臓の音が聞こえたら、どんなときにバレると思う？"}, {"day": 323, "cat": "past", "zh": "你最近一次哭，或差點哭出來，是被什麼觸發的？當時你有讓人知道嗎？", "ja": "最近泣いたり、泣きそうになったりしたのは何がきっかけ？そのとき誰かに気づかれた？"}, {"day": 324, "cat": "philosophy", "zh": "你心裡的幻想敢全部告訴對方嗎？哪一部分你決定留給自己？為什麼？", "ja": "心の中の妄想、全部相手に話せる？どの部分は自分だけのものにしておく？どうして？"}, {"day": 325, "cat": "future", "zh": "看到別的伴侶結婚、買房、生孩子，你最容易羨慕或焦慮的是什麼？", "ja": "他のカップルが結婚したり、家を買ったり、子どもを持ったりするのを見て、一番羨ましくなったり焦ったりするのは何？"}, {"day": 326, "cat": "play", "zh": "你在意兩人是否同時達到高潮嗎？如果沒有，你會失落還是覺得過程更重要？", "ja": "二人同時に絶頂に達することにこだわる？そうならなかったら、がっかりする？それとも過程の方が大事？"}, {"day": 327, "cat": "past", "zh": "你覺得自己會成為對方負擔時，通常會怎麼做？是假裝沒事、推開人，還是加倍討好？", "ja": "相手の負担になってる気がするとき、普段どうする？平気なふり？突き放す？それとも余計に尽くす？"}, {"day": 328, "cat": "philosophy", "zh": "身體會記得以前的人嗎？跟對方親密時，過去的經驗是幫助還是干擾？", "ja": "体って昔の人のことを覚えてると思う？相手と近づくとき、過去の経験は助けになる？邪魔になる？"}, {"day": 329, "cat": "future", "zh": "我們的關係要公開到什麼程度？社群媒體上，你希望對方怎麼呈現我們？", "ja": "私たちの関係はどこまで公開したい？SNSで、相手に二人のことをどう載せてほしい？"}, {"day": 330, "cat": "play", "zh": "如果我們一起被選去參加荒島求生節目，你覺得誰會先把食物吃光？", "ja": "二人で無人島サバイバル番組に選ばれたら、どっちが先に食べ物を食べ尽くすと思う？"}, {"day": 331, "cat": "past", "zh": "你最近有沒有明明需要幫忙，卻很難開口的事？難開口的原因是什麼？", "ja": "最近、助けが必要なのに言い出しにくかったことはある？言いにくかった理由は何？"}, {"day": 332, "cat": "philosophy", "zh": "過去的經驗多或少，你會在意對方的嗎？那份在意是嫉妒、羞恥，還是怕被比較？", "ja": "過去の経験の多さ、相手のことが気になる？その気持ちは嫉妬？恥ずかしさ？比べられる怖さ？"}, {"day": 333, "cat": "future", "zh": "未來你希望「兩個人的世界」和各自的生活圈，比例怎麼分配才健康？", "ja": "将来、「二人の世界」とそれぞれの生活圏のバランスは、どうなれば健全だと思う？"}, {"day": 334, "cat": "play", "zh": "你最想被對方用什麼方式挑逗一整天，讓你晚上忍不住主動？", "ja": "相手に一日中どう焦らされたら、夜に我慢できず自分から誘っちゃうと思う？"}, {"day": 335, "cat": "past", "zh": "有什麼話題你一直避開，不敢跟對方談？你最怕對方有什麼反應？", "ja": "相手と話すのを避けている話題はある？相手のどんな反応が一番怖い？"}, {"day": 336, "cat": "philosophy", "zh": "如果火場裡只能救對方或一個陌生小孩，你選誰？你敢把答案告訴對方嗎？", "ja": "火事で相手か見知らぬ子ども、どちらかしか救えないとしたら、どっちを選ぶ？その答え、相手に言える？"}, {"day": 337, "cat": "future", "zh": "你想跟對方一起完成哪一種長途挑戰：徒步朝聖、騎車環島、開車橫越一個國家，還是別的？", "ja": "相手と一緒にどんな長距離の挑戦をしてみたい？徒歩の巡礼？自転車で島一周？車で国を横断？それとも別の何か？"}, {"day": 338, "cat": "play", "zh": "如果對方突然變得超會說情話，你會心動還是懷疑對方做錯事？", "ja": "相手が急に甘い言葉が上手になったら、ドキッとする？それとも何かやらかしたんじゃないかと疑う？"}, {"day": 339, "cat": "past", "zh": "你不安時，最怕對方怎麼回應你？那種害怕跟過去哪段經驗有關？", "ja": "不安なとき、相手にどう返されるのが一番怖い？その怖さは昔のどんな経験とつながってる？"}, {"day": 340, "cat": "philosophy", "zh": "如果撿到一大筆沒人知道的錢，你會還嗎？金額大到什麼程度，你的答案會開始動搖？", "ja": "誰にもバレない大金を拾ったら、届ける？いくらくらいから答えが揺らぎ始める？"}, {"day": 341, "cat": "future", "zh": "你覺得自己真正屬於哪裡？如果未來要移民或回故鄉，什麼會讓你下定決心？", "ja": "自分は本当はどこに属していると思う？将来移住したり故郷に戻ったりするなら、何が決め手になる？"}, {"day": 342, "cat": "play", "zh": "你對親密時說粗話或比較露骨的話接受度如何？什麼程度會興奮、什麼程度會出戲？", "ja": "親密なときに乱暴な言葉や少し露骨な言葉を使うの、どこまで大丈夫？どのくらいだと興奮する？どこから冷める？"}, {"day": 343, "cat": "past", "zh": "我們吵架時，你的反應有多少是從原生家庭學來的？是沉默、爆發，還是先離開現場？", "ja": "私たちが喧嘩するとき、あなたの反応はどれくらい実家で身についたもの？黙る？爆発する？それともその場を離れる？"}, {"day": 344, "cat": "philosophy", "zh": "如果對已故之人的承諾和現在對方的幸福衝突，你守哪一個？", "ja": "亡くなった人との約束と、今の相手の幸せがぶつかったら、どっちを守る？"}, {"day": 345, "cat": "future", "zh": "如果發生地震、戰爭或大災難，你希望我們事先準備好什麼？第一優先保護的是什麼？", "ja": "地震、戦争、大きな災害が起きたら、事前に何を準備しておきたい？真っ先に守りたいものは何？"}, {"day": 346, "cat": "play", "zh": "如果我們一起玩畫圖猜謎，你覺得對方畫什麼你永遠猜不到？", "ja": "二人でお絵描きクイズをしたら、相手のどんな絵が永遠に当てられないと思う？"}, {"day": 347, "cat": "past", "zh": "小時候你被允許生氣嗎？現在你快生氣前，身體會先出現什麼訊號？", "ja": "子どもの頃、怒ることは許されてた？今、怒りが爆発する前に体にはどんなサインが出る？"}, {"day": 348, "cat": "philosophy", "zh": "社會對你的性別期待，有多少是你真心認同、多少是被迫演的？在對方面前你能卸下多少？", "ja": "性別に対する社会の期待、どれくらい本心で納得してて、どれくらい無理して演じてる？相手の前ではどれくらい脱げる？"}, {"day": 349, "cat": "future", "zh": "如果殭屍末日來了，我們兩個誰負責找食物、誰負責談判、誰最可能先把零食吃光？", "ja": "ゾンビの世界になったら、二人のうち誰が食料探し担当、誰が交渉担当、誰が真っ先にお菓子を食べ尽くすと思う？"}, {"day": 350, "cat": "play", "zh": "你覺得我們的親密默契現在幾分？還想一起探索、進步的是什麼？", "ja": "私たちの親密な息の合い方は今何点？もっと一緒に探ったり上達したりしたいのは何？"}, {"day": 351, "cat": "past", "zh": "你難過時最常怎麼處理：躲起來、睡覺、吃東西，還是拚命工作？這習慣是怎麼來的？", "ja": "悲しいとき一番よくするのは、隠れること？寝ること？食べること？それとも仕事に没頭すること？その癖はどうやって身についた？"}, {"day": 352, "cat": "philosophy", "zh": "你怕一個人死去嗎？如果最後一刻對方不在身邊，你希望誰在，或希望沒人在？", "ja": "一人で死ぬのが怖い？最期の瞬間に相手がいなかったら、誰にいてほしい？それとも誰もいない方がいい？"}, {"day": 353, "cat": "future", "zh": "如果對方變成億萬富翁，但每天要工作二十小時，你會勸對方停下來嗎？停下來之後日子怎麼過？", "ja": "相手が億万長者になったけど毎日20時間働かなきゃいけないとしたら、止めるように言う？止めた後、どんな暮らしをしたい？"}, {"day": 354, "cat": "play", "zh": "如果對方有一天只能倒著走路，你會怎麼帶對方出門才不被圍觀？", "ja": "相手が一日後ろ向きにしか歩けなかったら、注目されずにどうやって外へ連れて行く？"}, {"day": 355, "cat": "past", "zh": "最近最讓你對自己失望的小習慣是什麼？你為什麼明知道不好，還是停不下來？", "ja": "最近、自分に一番がっかりしてる小さな習慣は何？よくないと分かってても、どうしてやめられない？"}, {"day": 356, "cat": "philosophy", "zh": "你希望我們這段感情，在彼此人生裡留下什麼痕跡？就算有一天分開，你希望留下的是什麼？", "ja": "この関係が、お互いの人生にどんな跡を残してほしい？いつか別れる日が来ても、残ってほしいものは何？"}, {"day": 357, "cat": "future", "zh": "如果家裡有一個跟對方長得一模一樣的機器人幫忙做家事，你會吃醋嗎？哪件事絕對不准機器人代替？", "ja": "相手そっくりのロボットが家事を手伝ってくれたら、嫉妬する？絶対にロボットに代わってほしくないことは何？"}, {"day": 358, "cat": "play", "zh": "如果今晚由你完全主導親密的節奏，你會怎麼安排前奏、氛圍和收尾？", "ja": "今夜、親密な時間のリズムを全部仕切るなら、前奏、雰囲気、締めをどう組み立てる？"}, {"day": 359, "cat": "past", "zh": "你的過去裡，有沒有還沒告訴對方的事？不說出口，最大的原因是羞恥、怕被看輕，還是還沒整理好？", "ja": "過去のことで、まだ相手に話していないことはある？言えない一番の理由は、恥ずかしさ？見下される怖さ？それともまだ整理できていないこと？"}, {"day": 360, "cat": "philosophy", "zh": "如果我們的心電感應只傳最丟臉的念頭，你最怕被對方聽見哪一個？", "ja": "テレパシーが一番恥ずかしい考えだけ伝わるとしたら、相手に聞かれたくないのはどれ？"}, {"day": 361, "cat": "future", "zh": "老了之後如果我們開一家只賣一樣東西的怪店，你想賣什麼？店名叫什麼？", "ja": "年を取ってから、一つだけ売る変なお店を開くとしたら、何を売りたい？店の名前は？"}, {"day": 362, "cat": "play", "zh": "如果我們老了還一起惡作劇，你想跟對方聯手整誰、玩什麼把戲？", "ja": "年を取っても二人でイタズラするなら、誰を相手に、どんな仕掛けをしたい？"}, {"day": 363, "cat": "past", "zh": "你現在還在慢慢療癒的一個傷口是什麼？對方做什麼有幫助，做什麼反而會讓你更痛？", "ja": "今も少しずつ癒えている傷は何？相手が何をしてくれると助かる？逆に何をされるともっと痛む？"}, {"day": 364, "cat": "philosophy", "zh": "如果一開始就知道我們最後會分開或先後離世，你還會選擇愛對方嗎？知道結局會讓愛更珍貴還是更痛苦？", "ja": "最初から最後は別れるか、どちらかが先に逝くって分かってても、相手を愛することを選ぶ？結末を知ってると、愛はもっと大事になる？もっと苦しくなる？"}, {"day": 365, "cat": "future", "zh": "十年後回頭看，你希望我們最感謝現在的自己做了哪一個決定？", "ja": "10年後に振り返って、今の自分たちがしたどの決断に一番感謝していたい？"}];
+var SET_OFFSETS = {basic:0, deep:1000};
+var currentSet = "basic";
+function curOffset(){ return SET_OFFSETS[currentSet]; }
+function curQuestions(){ return currentSet === "deep" ? QUESTIONS_DEEP : QUESTIONS; }
+function answerKey(day){ return curOffset() + day; }
+var CATS = {
+future: {zh:"未來目標／夢想", ja:"未来の目標／夢", short:"未來", jaShort:"未来", descJa:"行きたい場所、なりたい姿", color:"var(--future)", bg:"var(--future-bg)",
+desc:"想去的地方、想成為的樣子", icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>'},
+play: {zh:"休閒娛樂／性愛", ja:"楽しみ／親密さ", short:"娛樂", jaShort:"楽しみ", descJa:"好きなこと、ときめきと親密な時間", color:"var(--play)", bg:"var(--play-bg)",
+desc:"喜好、心動與親密的小事", icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8 3.8c0 5.7-8 10.7-8 10.7z"/></svg>'},
+past: {zh:"過往經驗／現在經歷", ja:"過去の経験／今の出来事", short:"過往", jaShort:"過去", descJa:"子ども時代、思い出とこれまでのあなた", color:"var(--past)", bg:"var(--past-bg)",
+desc:"童年、回憶與一路走來的你", icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>'},
+philosophy:{zh:"哲學／心理思考", ja:"哲学／心の問い", short:"哲學", jaShort:"哲学", descJa:"恐れ、信念と心の声", color:"var(--philosophy)", bg:"var(--philosophy-bg)",
+desc:"恐懼、信念與內心的聲音", icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg>'}
+};
+var CAT_ORDER = ["future","play","past","philosophy"];
+var PAGE = 60;
+
+/* ---- 介面雙語字典：日本語模式全日文、繁中全中文、雙語中日並列 ---- */
+var UI = {
+brand:["我們的 365 天","私たちの365日"],
+docTitle:["我們的365天題庫","私たちの365日 質問集"],
+langZh:["繁體中文","繁体字中国語"],
+langJa:["日本語","日本語"],
+langBoth:["雙語對照","中日対照"],
+langSegLabel:["語言切換","言語切替"],
+setBasic:["第一套","ベーシック"],
+setDeep:["深入版","ディープ版"],
+setSegLabel:["題庫切換","質問集の切替"],
+prev:["← 前一天","← 前の日"],
+next:["後一天 →","次の日 →"],
+today:["回到目前題目","今の質問に戻る"],
+random:["隨機一題","ランダムな一問"],
+copyQ:["複製這一題","この質問をコピー"],
+answersTitle:["寫下你們的答案","二人の答えを書こう"],
+nameALabel:["名字","名前"],
+nameBLabel:["名字","名前"],
+ansALabel:["答案","答え"],
+ansBLabel:["答案","答え"],
+ansAPlaceholder:["寫下你的想法……","あなたの気持ちを書いて……"],
+ansBPlaceholder:["輪到你了……","あなたの番だよ……"],
+copyAns:["複製題目＋答案","質問＋答えをコピー"],
+download:["下載這一題","この一問をダウンロード"],
+exportAll:["下載全部已寫答案","書いた答えをすべてダウンロード"],
+clearAns:["清空這一題","この一問の答えを消す"],
+storageNote:["答案會同步到雲端，你們在各自的裝置上寫，都能看到彼此的答案。知道這個網址的人都能看、能寫，請只分享給彼此。","答えはクラウドに同期されるよ。それぞれの端末からお互いの答えが見られる。このURLを知っている人は誰でも見て書けるから、二人だけに共有してね。"],
+catsLabel:["四個類別","4つのカテゴリー"],
+browseTitle:["全部題目","すべての質問"],
+browseSub:["四個類別交錯排列，越往後聊得越深。點任何一題，就會把它放到上面慢慢聊。","4つのカテゴリーが交互に並んでいて、後になるほど深い話になるよ。質問をタップすると上に表示されるから、ゆっくり話そう。"],
+searchPlaceholder:["搜尋題目（中文或日文都可以）","質問を検索（中国語・日本語どちらでも）"],
+searchLabel:["搜尋題目","質問を検索"],
+filtersLabel:["依類別篩選","カテゴリーで絞り込み"],
+empty:["找不到符合的題目。換個關鍵字，或清除類別篩選再試試。","該当する質問が見つからなかった。キーワードを変えるか、カテゴリーの絞り込みを外してみて。"],
+more:["顯示更多題目","もっと質問を表示"],
+reviewTitle:["回顧已寫的答案","書いた答えを振り返る"],
+reviewSub:["你們寫過的每一天都在這裡。點任何一則，就能回到那一題繼續寫。","二人が書いた日がすべてここにあるよ。タップすると、その質問に戻って続きが書ける。"],
+reviewEmpty:["還沒有寫下任何答案。從今天這一題開始，寫下第一句吧。","まだ答えがないよ。今日の質問から、最初の一文を書いてみよう。"],
+footer:["一天一題，不用急著答完。聊到哪裡，關係就走到哪裡。","一日一問、急がなくていい。話した分だけ、二人は近づく。"],
+syncLoading:["正在從雲端載入答案…","クラウドから答えを読み込み中…"],
+syncSaving:["正在同步到雲端…","クラウドに同期中…"],
+syncError:["同步失敗，答案先存在此裝置，稍後會自動重試","同期できなかった。答えはこの端末に保存してあるよ。後でもう一度試すね"],
+syncOk:["已同步到雲端","クラウドに同期済み"],
+syncHint:["輸入後會自動同步到雲端","入力すると自動で同期されるよ"],
+toastSyncFail:["雲端同步失敗，先顯示此裝置的答案","同期できなかったので、この端末の答えを表示してるよ"],
+toastCopyFail:["複製失敗，請手動選取文字","コピーできなかった。自分で文字を選んでコピーしてね"],
+toastToday:["已回到目前題目","今の質問に戻ったよ"],
+toastDoneNext:["這一題兩個人都答完了，下一題是","二人とも答え終わったよ。次の質問は"],
+toastCopyQ:["已複製這一題，傳給他／她吧","この質問をコピーしました。相手に送ってね"],
+toastCopyAns:["已複製題目和答案","質問と答えをコピーしたよ"],
+toastDownloaded:["已下載文字檔","テキストファイルをダウンロードしたよ"],
+toastCleared:["這一題的答案已清空","この質問の答えを消したよ"],
+toastNoAnswers:["還沒有已寫的答案可以下載","まだダウンロードできる答えがないよ"],
+allFilter:["全部 365 題","全365問"],
+onlyDone:["只看已寫","書いたものだけ"],
+doneBadge:["✓ 已寫","✓ 書いた"],
+notFilled:["（未填）","（未入力）"],
+defaultNameA:["我","私"],
+defaultNameB:["你","あなた"]
+};
+var UI_LONG = {storageNote:1,browseSub:1,reviewSub:1,empty:1,reviewEmpty:1,footer:1,answersTitle:1,browseTitle:1,reviewTitle:1};
+function uiLang(){ return (typeof state!=="undefined" && state.lang) ? state.lang : "both"; }
+function t(key){
+  var pair = UI[key]; if(!pair) return key;
+  var lang = uiLang();
+  if(lang==="zh") return pair[0];
+  if(lang==="ja") return pair[1];
+  return pair[0] + " / " + pair[1];
+}
+function setI18n(id,key){
+  var el = document.getElementById(id); if(!el) return;
+  var pair = UI[key], lang = uiLang();
+  if(lang==="both" && UI_LONG[key]) el.innerHTML = esc(pair[0]) + '<span class="i18n-ja" lang="ja">' + esc(pair[1]) + '</span>';
+  else el.textContent = t(key);
+}
+function catName(c){ var l=uiLang(); return l==="ja"?c.ja:(l==="both"?c.zh+" / "+c.ja:c.zh); }
+function catShort(c){ var l=uiLang(); return l==="ja"?c.jaShort:(l==="both"?c.short+" / "+c.jaShort:c.short); }
+function dayLabel(d){ var l=uiLang(); return l==="ja"?d+"日目":(l==="both"?"第 "+d+" 天・"+d+"日目":"第 "+d+" 天"); }
+function displayName(which){
+  var raw = ((store.names && store.names[which])||"").trim();
+  var defZh = which==="a" ? "我" : "你";
+  if(!raw || raw===defZh || raw===UI[which==="a"?"defaultNameA":"defaultNameB"][1]) return t(which==="a"?"defaultNameA":"defaultNameB");
+  return raw;
+}
+function translateDefaultNames(){
+  [["nameA","a"],["nameB","b"]].forEach(function(pair){
+    var el=document.getElementById(pair[0]); if(!el) return;
+    var raw=((store.names&&store.names[pair[1]])||"").trim();
+    var defZh=pair[1]==="a"?"我":"你", defJa=UI[pair[1]==="a"?"defaultNameA":"defaultNameB"][1];
+    if(!raw || raw===defZh || raw===defJa) el.value = t(pair[1]==="a"?"defaultNameA":"defaultNameB");
+  });
+}
+function applyUI(){
+  var lang = uiLang();
+  document.title = t("docTitle");
+  document.documentElement.lang = lang==="ja" ? "ja" : "zh-Hant";
+  setI18n("brandText","brand");
+  $("langZhBtn").textContent=t("langZh"); $("langJaBtn").textContent="日本語"; $("langBothBtn").textContent=t("langBoth");
+  $("langSeg").setAttribute("aria-label", t("langSegLabel"));
+  $("setBasicBtn").textContent=t("setBasic"); $("setDeepBtn").textContent=t("setDeep");
+  $("setSeg").setAttribute("aria-label", t("setSegLabel")); renderSetSeg();
+  $("prevBtn").textContent=t("prev"); $("nextBtn").textContent=t("next"); $("todayBtn").textContent=t("today");
+  $("randomBtn").textContent=t("random"); $("copyBtn").textContent=t("copyQ");
+  setI18n("answersTitle","answersTitle");
+  $("nameA").setAttribute("aria-label",t("nameALabel")); $("nameB").setAttribute("aria-label",t("nameBLabel"));
+  $("ansA").setAttribute("aria-label",t("ansALabel")); $("ansB").setAttribute("aria-label",t("ansBLabel"));
+  $("ansA").placeholder=t("ansAPlaceholder"); $("ansB").placeholder=t("ansBPlaceholder");
+  $("copyAnsBtn").textContent=t("copyAns"); $("downloadBtn").textContent=t("download");
+  $("exportAllBtn").textContent=t("exportAll"); $("clearAnsBtn").textContent=t("clearAns");
+  setI18n("storageNote","storageNote");
+  $("catCards").setAttribute("aria-label",t("catsLabel"));
+  setI18n("browseTitle","browseTitle"); setI18n("browseSub","browseSub");
+  $("searchInput").placeholder=t("searchPlaceholder"); $("searchInput").setAttribute("aria-label",t("searchLabel"));
+  $("filters").setAttribute("aria-label",t("filtersLabel"));
+  setI18n("emptyState","empty");
+  setI18n("reviewTitle","reviewTitle"); setI18n("reviewSub","reviewSub"); setI18n("reviewEmpty","reviewEmpty");
+  setI18n("footerText","footer");
+  translateDefaultNames();
+}
+
+
+/* 依序答題：從第 1 題開始，兩個人都答完才進下一題，不依日期跳題 */
+function dayDone(d){
+  var e = (typeof store!=="undefined" && store.answers) ? store.answers[answerKey(d)] : null;
+  return !!(e && (e.a||"").trim() && (e.b||"").trim());
+}
+function sequentialDay(){
+  for (var d=1; d<=365; d++) if (!dayDone(d)) return d;
+  return 365;
+}
+function doneCount(){
+  var n=0; for (var d=1; d<=365; d++) if (dayDone(d)) n++;
+  return n;
+}
+var STORE_KEY = "wo-men-de-365:v1";
+var store = { names:{a:"我", b:"你"}, lang:"both", answers:{} };
+try {
+  var raw = localStorage.getItem(STORE_KEY);
+  if (raw) { var parsed = JSON.parse(raw); if (parsed && typeof parsed === "object") store = parsed; }
+} catch(e) {}
+if (!store.names) store.names = {a:"我", b:"你"};
+if (!store.answers) store.answers = {};
+if (["zh","ja","both"].indexOf(store.lang) === -1) store.lang = "both";
+if (store.set === "deep" || store.set === "basic") currentSet = store.set;
+var storageOk = true;
+function saveStore(){
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); storageOk = true; }
+  catch(e) { storageOk = false; }
+  updateSaveStatus();
+}
+
+/* ---- Supabase 跨裝置同步（publishable key 為設計公開的前端金鑰） ---- */
+var SUPABASE_URL = "https://raatfrbbmqosevpipcee.supabase.co";
+var SUPABASE_KEY = "sb_publishable_PJJn35n6Uw8jVlPH0NKdxw_iG6JWA5X";
+var syncState = "loading"; /* loading | saving | ok | error */
+var lastSyncTime = "";
+var cloudLoaded = false;
+var pendingSync = {}; /* "day|person" -> {day, person, content} */
+var syncTimer = null, retryTimer = null, lastFetchAt = 0;
+
+function nowHHMM(){
+  var now = new Date();
+  return ("0"+now.getHours()).slice(-2) + ":" + ("0"+now.getMinutes()).slice(-2);
+}
+function updateSaveStatus(){
+  var el = $("saveStatus"); if (!el) return;
+  el.classList.toggle("error", syncState === "error");
+  if (syncState === "loading") el.textContent = t("syncLoading");
+  else if (syncState === "saving") el.textContent = t("syncSaving");
+  else if (syncState === "error") el.textContent = t("syncError");
+  else el.textContent = lastSyncTime ? t("syncOk") + " " + lastSyncTime : t("syncHint");
+}
+function sbHeaders(extra){
+  var h = { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY };
+  if (extra) for (var k in extra) h[k] = extra[k];
+  return h;
+}
+function scheduleSync(day, person, content){
+  pendingSync[day + "|" + person] = { day: day, person: person, content: content };
+  if (syncState !== "error") syncState = "saving";
+  updateSaveStatus();
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(flushSync, 800);
+}
+function flushSync(){
+  var rows = Object.keys(pendingSync).map(function(k){ return pendingSync[k]; });
+  if (!rows.length) return;
+  var sent = rows.map(function(r){
+    return { day: r.day, person: r.person, content: r.content, updated_at: new Date().toISOString() };
+  });
+  fetch(SUPABASE_URL + "/rest/v1/answers?on_conflict=day,person", {
+    method: "POST",
+    headers: sbHeaders({ "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates,return=minimal" }),
+    body: JSON.stringify(sent)
+  }).then(function(res){
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    sent.forEach(function(r){
+      var key = r.day + "|" + r.person;
+      if (pendingSync[key] && pendingSync[key].content === r.content) delete pendingSync[key];
+    });
+    if (Object.keys(pendingSync).length) { flushSync(); return; }
+    syncState = "ok"; lastSyncTime = nowHHMM(); updateSaveStatus();
+  }).catch(function(){
+    syncState = "error"; updateSaveStatus();
+    clearTimeout(retryTimer);
+    retryTimer = setTimeout(flushSync, 15000);
+  });
+}
+function loadFromCloud(){
+  lastFetchAt = Date.now();
+  fetch(SUPABASE_URL + "/rest/v1/answers?select=day,person,content,updated_at", {
+    headers: sbHeaders()
+  }).then(function(res){
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  }).then(function(rows){
+    var cloud = {}, cloudNames = {};
+    rows.forEach(function(r){
+      if (r.day === 0 && (r.person === "name_a" || r.person === "name_b")) {
+        cloudNames[r.person] = r.content;
+      } else if (((r.day >= 1 && r.day <= 365) || (r.day >= 1001 && r.day <= 1365)) && (r.person === "a" || r.person === "b")) {
+        if (!cloud[r.day]) cloud[r.day] = {};
+        cloud[r.day][r.person] = r.content;
+      }
+    });
+    /* 本機有、雲端還沒有的答案（同步上線前寫的）補推上雲端 */
+    Object.keys(store.answers).forEach(function(d){
+      ["a","b"].forEach(function(p){
+        var local = (store.answers[d] || {})[p] || "";
+        var remote = (cloud[d] || {})[p];
+        if (local.trim() && remote === undefined && !pendingSync[d + "|" + p]) {
+          scheduleSync(parseInt(d, 10), p, local);
+        }
+      });
+    });
+    if (cloudNames.name_a === undefined && store.names.a && store.names.a !== "我" && !pendingSync["0|name_a"]) scheduleSync(0, "name_a", store.names.a);
+    if (cloudNames.name_b === undefined && store.names.b && store.names.b !== "你" && !pendingSync["0|name_b"]) scheduleSync(0, "name_b", store.names.b);
+    /* 合併：雲端為準，但不覆蓋正在輸入／尚未同步成功的欄位 */
+    var merged = {};
+    Object.keys(cloud).forEach(function(d){
+      var e = {};
+      ["a","b"].forEach(function(p){
+        var pend = pendingSync[d + "|" + p];
+        e[p] = pend ? pend.content : (cloud[d][p] || "");
+      });
+      if ((e.a||"").trim() || (e.b||"").trim()) merged[d] = e;
+    });
+    Object.keys(store.answers).forEach(function(d){
+      if (!merged[d] && !cloud[d]) merged[d] = store.answers[d];
+    });
+    store.answers = merged;
+    if (cloudNames.name_a !== undefined && !pendingSync["0|name_a"]) store.names.a = cloudNames.name_a || "我";
+    if (cloudNames.name_b !== undefined && !pendingSync["0|name_b"]) store.names.b = cloudNames.name_b || "你";
+    cloudLoaded = true;
+    if (syncState !== "saving" && syncState !== "error") { syncState = "ok"; lastSyncTime = nowHHMM(); }
+    saveStore();
+    if (document.activeElement !== $("nameA")) $("nameA").value = store.names.a || "我";
+    if (document.activeElement !== $("nameB")) $("nameB").value = store.names.b || "你";
+    translateDefaultNames();
+    var editing = document.activeElement === $("ansA") || document.activeElement === $("ansB");
+    if (!state.navigated && !editing) state.day = sequentialDay();
+    if (!editing) renderToday(false); else { renderOverall(); updateSaveStatus(); }
+    renderReview(); renderGrid();
+  }).catch(function(){
+    if (!cloudLoaded) {
+      syncState = "error"; updateSaveStatus();
+      toast(t("toastSyncFail"));
+      clearTimeout(retryTimer);
+      retryTimer = setTimeout(loadFromCloud, 20000);
+    }
+  });
+}
+document.addEventListener("visibilitychange", function(){
+  if (!document.hidden && cloudLoaded && Date.now() - lastFetchAt > 10000) loadFromCloud();
+});
+window.addEventListener("online", function(){ flushSync(); if (!cloudLoaded) loadFromCloud(); });
+var state = { lang: store.lang, cat:"all", onlyDone:false, query:"", day: sequentialDay(), shown: PAGE, navigated:false};
+var $ = function(id){ return document.getElementById(id);};
+
+function esc(s){ return s.replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+function toast(msg){
+var t = $("toast"); t.textContent = msg; t.classList.add("show");
+clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show");}, 2400);
+}
+function copyText(text, msg){
+function done(){ toast(msg);}
+if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done, function(){ fallback();});
+} else fallback();
+function fallback(){
+var ta = document.createElement("textarea");
+ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+document.body.appendChild(ta); ta.select();
+try{ document.execCommand("copy"); done();}catch(e){ toast(t("toastCopyFail"));}
+document.body.removeChild(ta);
+}
+}
+
+function current(){ return curQuestions()[state.day - 1];}
+
+function renderToday(scroll){
+var q = current(), c = CATS[q.cat];
+$("todayCard").style.setProperty("--cat", c.color);
+$("dayBadge").innerHTML = esc(t(currentSet === "deep" ? "setDeep" : "setBasic")) + "・" + esc(dayLabel(q.day)) + " <small>/ 365</small>";
+var chip = $("catChip");
+chip.innerHTML = c.icon + "<span>" + esc(catName(c)) + "</span>";
+chip.style.background = c.bg; chip.style.color = c.color;
+$("progressBar").style.width = (doneCount() / 365 * 100) + "%";
+  $("qZh").textContent = q.zh;
+  $("qJa").textContent = q.ja;
+  var entry = store.answers[answerKey(q.day)] || {};
+  $("ansA").value = entry.a || "";
+  $("ansB").value = entry.b || "";
+  updateSaveStatus();
+  renderOverall();
+if (scroll) $("todayCard").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+
+function answeredDays(){
+  var off = curOffset();
+  return Object.keys(store.answers).filter(function(d){
+    var n = Number(d), e = store.answers[d];
+    return n > off && n <= off + 365 && e && ((e.a||"").trim() || (e.b||"").trim());
+  }).map(function(d){ return Number(d) - off; }).sort(function(x,y){ return x-y; });
+}
+function renderOverall(){
+  var days = answeredDays();
+  var both = days.filter(function(d){
+    var e = store.answers[answerKey(d)];
+    return (e.a||"").trim() && (e.b||"").trim();
+  }).length;
+  var l = state.lang, done = doneCount(), cur = sequentialDay();
+  $("overallText").textContent = l==="ja" ? done + " / 365問 終わったよ"
+    : l==="both" ? "已完成 " + done + " / 365 題 / " + done + " / 365問 終わったよ"
+    : "已完成 " + done + " / 365 題";
+  $("overallBoth").textContent = done >= 365
+    ? (l==="ja" ? "365問ぜんぶ終わったよ" : l==="both" ? "365 題全部完成了 / 365問ぜんぶ終わったよ" : "365 題全部完成了")
+    : (l==="ja" ? "今は" + cur + "問目・書いた日は " + days.length + "日"
+      : l==="both" ? "目前在第 " + cur + " 題・已寫過 " + days.length + " 天 / 今は" + cur + "問目・書いた日は " + days.length + "日"
+      : "目前在第 " + cur + " 題・已寫過 " + days.length + " 天");
+  $("overallBar").style.width = (done / 365 * 100) + "%";
+}
+function renderReview(){
+  var days = answeredDays();
+  $("reviewEmpty").hidden = days.length > 0;
+  var nameA = displayName("a"), nameB = displayName("b");
+  $("reviewList").innerHTML = days.map(function(d){
+    var q = curQuestions()[d-1], c = CATS[q.cat], e = store.answers[answerKey(d)];
+    var qHtml = state.lang === "ja" ? esc(q.ja)
+      : state.lang === "both" ? esc(q.zh) + '<span class="i18n-ja" lang="ja">' + esc(q.ja) + '</span>'
+      : esc(q.zh);
+    var html = '<button type="button" class="review-item" data-review-day="'+d+'">'
+      + '<span class="chip" style="background:'+c.bg+';color:'+c.color+'">'+c.icon+"<span>"+esc(dayLabel(d))+"・"+esc(catShort(c))+"</span></span>"
+      + '<span class="q" style="display:block">'+qHtml+"</span>";
+    if ((e.a||"").trim()) html += '<span class="ans" style="display:block"><b>'+esc(nameA)+"：</b>"+esc(e.a)+"</span>";
+    if ((e.b||"").trim()) html += '<span class="ans" style="display:block"><b>'+esc(nameB)+"：</b>"+esc(e.b)+"</span>";
+    return html + "</button>";
+  }).join("");
+  Array.prototype.forEach.call($("reviewList").querySelectorAll("[data-review-day]"), function(item){
+    item.addEventListener("click", function(){
+      state.navigated=true; state.day = parseInt(item.dataset.reviewDay, 10);
+      renderToday(true);
+    });
+  });
+}
+function renderCats(){
+var counts = {};
+curQuestions().forEach(function(q){ counts[q.cat] = (counts[q.cat]||0) + 1;});
+$("catCards").innerHTML = CAT_ORDER.map(function(id){
+var c = CATS[id];
+return '<button type="button" class="cat-card" data-cat-card="'+id+'" aria-pressed="'+(state.cat===id)+'" style="--c:'+c.color+'">'
++ '<span class="ic" style="background:'+c.bg+';color:'+c.color+'">'+c.icon+'</span>'
+ + "<b>"+esc(catName(c))+"</b><small>"+esc(state.lang==="ja"?c.descJa:state.lang==="both"?c.desc+" / "+c.descJa:c.desc)+"・"+counts[id]+(state.lang==="ja"?"問":state.lang==="both"?" 題 / 問":" 題")+"</small></button>";
+}).join("");
+  var filters = [{id:"all",label:t("allFilter")}].concat(CAT_ORDER.map(function(id){ return {id:id,label:catShort(CATS[id])};}));
+  $("filters").innerHTML = filters.map(function(f){
+    return '<button type="button" data-filter="'+f.id+'" aria-pressed="'+(state.cat===f.id)+'">'+esc(f.label)+"</button>";
+  }).join("") + '<button type="button" id="onlyDoneBtn" aria-pressed="'+state.onlyDone+'">'+esc(t("onlyDone"))+'</button>';
+  $("onlyDoneBtn").addEventListener("click", function(){
+    state.onlyDone = !state.onlyDone; state.shown = PAGE; renderCats(); renderGrid();
+  });
+Array.prototype.forEach.call(document.querySelectorAll("[data-cat-card]"), function(btn){
+btn.addEventListener("click", function(){
+setCat(state.cat === btn.dataset.catCard? "all": btn.dataset.catCard);
+document.querySelector(".browse").scrollIntoView({behavior:"smooth"});
+});
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"), function(btn){
+btn.addEventListener("click", function(){ setCat(btn.dataset.filter);});
+});
+}
+function setCat(cat){ state.cat = cat; state.shown = PAGE; renderCats(); renderGrid();}
+
+function filtered(){
+var kw = state.query.trim().toLowerCase();
+return curQuestions().filter(function(q){
+    if (state.cat!== "all" && q.cat!== state.cat) return false;
+    if (state.onlyDone && answeredDays().indexOf(q.day) === -1) return false;
+if (kw && q.zh.toLowerCase().indexOf(kw) === -1 && q.ja.toLowerCase().indexOf(kw) === -1) return false;
+return true;
+});
+}
+function renderGrid(){
+var list = filtered();
+var visible = list.slice(0, state.shown);
+$("countLine").textContent = list.length === 365
+  ? (state.lang==="ja" ? "全365問" : state.lang==="both" ? "共 365 題 / 全365問" : "共 365 題")
+  : (state.lang==="ja" ? list.length + "問見つかったよ" : state.lang==="both" ? "找到 " + list.length + " 題 / " + list.length + "問見つかったよ" : "找到 " + list.length + " 題");
+$("emptyState").hidden = list.length > 0;
+$("grid").innerHTML = visible.map(function(q){
+var c = CATS[q.cat];
+return '<button type="button" class="card" data-day="'+q.day+'" style="--c:'+c.color+'" aria-label="'+esc(dayLabel(q.day))+'：'+esc(state.lang==="ja"?q.ja:q.zh)+'">'
+      + '<span class="top"><span class="day">DAY '+q.day+(answeredDays().indexOf(q.day)>-1 ? ' <span class="done-badge">'+esc(t("doneBadge"))+'</span>' : '')+'</span>'
++ '<span class="chip" style="background:'+c.bg+';color:'+c.color+'">'+c.icon+"<span>"+esc(catShort(c))+"</span></span></span>"
++ '<span class="zh">'+esc(q.zh)+"</span>"
++ '<span class="ja" lang="ja">'+esc(q.ja)+"</span></button>";
+}).join("");
+Array.prototype.forEach.call($("grid").querySelectorAll("[data-day]"), function(card){
+card.addEventListener("click", function(){
+state.navigated=true; state.day = parseInt(card.dataset.day, 10);
+renderToday(true);
+});
+});
+var more = $("moreBtn");
+more.hidden = list.length <= state.shown;
+if (!more.hidden) { var rest = list.length - state.shown;
+  more.textContent = state.lang==="ja" ? t("more") + "（あと" + rest + "問）"
+    : state.lang==="both" ? t("more") + "（還有 " + rest + " 題 / あと" + rest + "問）"
+    : t("more") + "（還有 " + rest + " 題）"; }
+}
+
+/* language */
+function applyLang(lang){
+  if (lang !== "zh" && lang !== "ja" && lang !== "both") lang = "both";
+  state.lang = lang;
+  document.body.dataset.lang = lang;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lang-btn]"), function(b){
+    b.setAttribute("aria-pressed", b.dataset.langBtn === lang ? "true" : "false");
+  });
+  applyUI();
+  $("toast").classList.remove("show");
+  renderToday(false); renderCats(); renderGrid(); renderReview();
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-lang-btn]"), function(btn){
+  btn.addEventListener("click", function(){
+    applyLang(btn.dataset.langBtn);
+    store.lang = state.lang; saveStore();
+  });
+});
+
+/* 題庫切換：兩套各自記住題號、類別、搜尋與篩選 */
+var setMemory = {};
+function renderSetSeg(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-set-btn]"), function(b){
+    b.setAttribute("aria-pressed", b.dataset.setBtn === currentSet ? "true" : "false");
+  });
+}
+function switchSet(name){
+  if (name !== "basic" && name !== "deep") return;
+  if (name === currentSet) { renderSetSeg(); return; }
+  setMemory[currentSet] = {day:state.day, cat:state.cat, query:state.query, onlyDone:state.onlyDone, shown:state.shown, navigated:state.navigated};
+  currentSet = name; store.set = name; saveStore();
+  var m = setMemory[name];
+  state.cat = m ? m.cat : "all";
+  state.query = m ? m.query : "";
+  state.onlyDone = m ? m.onlyDone : false;
+  state.shown = m ? m.shown : PAGE;
+  state.navigated = m ? m.navigated : false;
+  state.day = m ? m.day : sequentialDay();
+  $("searchInput").value = state.query;
+  renderSetSeg(); renderToday(false); renderCats(); renderGrid(); renderReview();
+  toast(t(name === "deep" ? "setDeep" : "setBasic"));
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-set-btn]"), function(btn){
+  btn.addEventListener("click", function(){ switchSet(btn.dataset.setBtn); });
+});
+
+/* today controls */
+$("prevBtn").addEventListener("click", function(){ state.navigated=true; state.day = state.day <= 1? 365: state.day - 1; renderToday(false);});
+$("nextBtn").addEventListener("click", function(){ state.navigated=true; state.day = state.day >= 365? 1: state.day + 1; renderToday(false);});
+$("todayBtn").addEventListener("click", function(){ state.navigated=false; state.day = sequentialDay(); renderToday(false); toast(t("toastToday"));});
+$("randomBtn").addEventListener("click", function(){
+var d; do { d = 1 + Math.floor(Math.random() * 365);} while (d === state.day);
+state.navigated=true; state.day = d; renderToday(false);
+});
+function questionText(q){
+var c = CATS[q.cat];
+var setName = t(currentSet === "deep" ? "setDeep" : "setBasic");
+var head = state.lang==="ja" ? "私たちの365日・" + setName + "・" + q.day + "日目｜" + c.ja
+  : state.lang==="both" ? "我們的365天・" + setName + "・第 " + q.day + " 天 / 私たちの365日・" + q.day + "日目｜" + c.zh + " / " + c.ja
+  : "我們的365天・" + setName + "・第 " + q.day + " 天｜" + c.zh;
+var lines = [head];
+if (state.lang!== "ja") lines.push(q.zh);
+if (state.lang!== "zh") lines.push(q.ja);
+return lines.join("\n");
+}
+$("copyBtn").addEventListener("click", function(){ copyText(questionText(current()), t("toastCopyQ"));});
+
+/* answers (Supabase 同步，localStorage 為離線快取) */
+function answersText(){
+var q = current();
+var nameA = displayName("a"), nameB = displayName("b");
+return questionText(q) + "\n\n" + nameA + "：\n" + ($("ansA").value.trim() || t("notFilled"))
++ "\n\n" + nameB + "：\n" + ($("ansB").value.trim() || t("notFilled"));
+}
+$("copyAnsBtn").addEventListener("click", function(){ copyText(answersText(), t("toastCopyAns"));});
+$("downloadBtn").addEventListener("click", function(){
+var blob = new Blob([answersText() + "\n"], {type:"text/plain;charset=utf-8"});
+var a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+a.download = state.lang==="ja" ? "私たちの365日-" + (currentSet==="deep"?"ディープ版":"ベーシック") + "-" + current().day + "日目.txt" : "我們的365天-" + (currentSet==="deep"?"深入版":"第一套") + "-第" + current().day + "天.txt";
+document.body.appendChild(a); a.click();
+setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove();}, 400);
+toast(t("toastDownloaded"));
+});
+$("clearAnsBtn").addEventListener("click", function(){
+  $("ansA").value = ""; $("ansB").value = "";
+  delete store.answers[answerKey(state.day)]; saveStore();
+  scheduleSync(answerKey(state.day), "a", "");
+  scheduleSync(answerKey(state.day), "b", "");
+  renderOverall(); renderReview(); renderGrid();
+  toast(t("toastCleared"));
+});
+var celebrated = {};
+function onAnswerInput(person){
+  var a = $("ansA").value, b = $("ansB").value;
+  if (!a.trim() && !b.trim()) delete store.answers[answerKey(state.day)];
+  else store.answers[answerKey(state.day)] = {a:a, b:b, updated: nowHHMM()};
+  saveStore(); renderOverall();
+  if (a.trim() && b.trim() && !celebrated[answerKey(state.day)]) {
+    celebrated[answerKey(state.day)] = true;
+    var nxt = sequentialDay();
+    if (nxt !== state.day) toast(t("toastDoneNext") + " " + dayLabel(nxt));
+  }
+  /* 只同步自己改的那一欄，避免覆蓋對方剛寫的答案 */
+  scheduleSync(answerKey(state.day), person, person === "a" ? a : b);
+  clearTimeout(onAnswerInput._h);
+  onAnswerInput._h = setTimeout(function(){ renderReview(); renderGrid(); }, 500);
+}
+$("ansA").addEventListener("input", function(){ onAnswerInput("a"); });
+$("ansB").addEventListener("input", function(){ onAnswerInput("b"); });
+$("nameA").addEventListener("input", function(e){ store.names.a = e.target.value; saveStore(); scheduleSync(0, "name_a", e.target.value); renderReview(); });
+$("nameB").addEventListener("input", function(e){ store.names.b = e.target.value; saveStore(); scheduleSync(0, "name_b", e.target.value); renderReview(); });
+$("exportAllBtn").addEventListener("click", function(){
+  var days = answeredDays();
+  if (!days.length) { toast(t("toastNoAnswers")); return; }
+  var nameA = displayName("a"), nameB = displayName("b");
+  var text = days.map(function(d){
+    var q = curQuestions()[d-1], e = store.answers[answerKey(d)];
+    var setName = t(currentSet === "deep" ? "setDeep" : "setBasic");
+    var head = state.lang==="ja" ? "【" + setName + "・" + d + "日目｜" + CATS[q.cat].ja + "】"
+      : state.lang==="both" ? "【" + setName + "・第 " + d + " 天 / " + d + "日目｜" + CATS[q.cat].zh + " / " + CATS[q.cat].ja + "】"
+      : "【" + setName + "・第 " + d + " 天｜" + CATS[q.cat].zh + "】";
+    var qLines = state.lang==="ja" ? q.ja : state.lang==="both" ? q.zh + "\n" + q.ja : q.zh;
+    return head + "\n" + qLines
+      + "\n\n" + nameA + "：\n" + ((e.a||"").trim() || t("notFilled"))
+      + "\n\n" + nameB + "：\n" + ((e.b||"").trim() || t("notFilled"));
+  }).join("\n\n————————————\n\n") + "\n";
+  var blob = new Blob([text], {type:"text/plain;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = state.lang==="ja" ? "私たちの365日-" + (currentSet==="deep"?"ディープ版":"ベーシック") + "-すべての答え.txt" : "我們的365天-" + (currentSet==="deep"?"深入版":"第一套") + "-全部答案.txt";
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  toast(state.lang==="ja" ? days.length + "日分の答えをすべてダウンロードしたよ"
+    : state.lang==="both" ? "已下載全部 " + days.length + " 天的答案 / " + days.length + "日分の答えをすべてダウンロードしたよ"
+    : "已下載全部 " + days.length + " 天的答案");
+});
+
+/* browse controls */
+$("searchInput").addEventListener("input", function(e){
+state.query = e.target.value; state.shown = PAGE; renderGrid();
+});
+$("moreBtn").addEventListener("click", function(){ state.shown += PAGE; renderGrid();});
+
+["nameA","nameB"].forEach(function(id){
+  $(id).addEventListener("focus", function(e){
+    var v=e.target.value.trim();
+    if (v==="我"||v==="你"||v==="私"||v==="あなた"||v===t("defaultNameA")||v===t("defaultNameB")) e.target.select();
+  });
+});
+$("nameA").value = store.names.a || "我";
+$("nameB").value = store.names.b || "你";
+applyLang(state.lang);
+renderToday(false);
+renderCats();
+renderGrid();
+renderReview();
+loadFromCloud();
+</script>
+</body>
+</html>
